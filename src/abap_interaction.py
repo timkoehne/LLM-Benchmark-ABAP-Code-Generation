@@ -3,6 +3,7 @@ import json
 import os
 from typing import List, Literal
 from abap_adt_py.adt_client import AdtClient
+from abap_adt_py.exceptions import AdtError
 from dotenv import load_dotenv
 import xml.etree.ElementTree as ET
 import re
@@ -134,23 +135,32 @@ def syntax_check_unittest(client: AdtClient, class_uri: str, src: str, chat) -> 
 
 def create_class(client: AdtClient, class_name: str, chat) -> bool:
     try:
-        client.create(
-            object_type="CLAS/OC",
-            name=class_name,
-            description="Automatically created class for benchmarking purposes",
-            parent="$TMP",
-        )
+        try:
+            _create_class(client, class_name)
+        except AdtError as e:
+            if "already exist" not in e.sap_message:
+                raise
+            # left over from an aborted run, delete it and try again
+            tqdm.tqdm.write(f"Deleting leftover class {class_name}")
+            delete_class(client, f"/sap/bc/adt/oo/classes/{class_name}")
+            _create_class(client, class_name)
         success = True
     except Exception as e:
-        error_text = str(e)
-        error_text = error_text[error_text.index("\n") + 1 :].strip()
-        xml_error = parse_error_xml(error_text)
         add_to_chat(
             chat,
-            f"{FEEDBACK_CLASS_NOT_CREATED}\n{xml_error}",
+            f"{FEEDBACK_CLASS_NOT_CREATED}\n{error_details(e)}",
         )
         success = False
     return success
+
+
+def _create_class(client: AdtClient, class_name: str):
+    client.create(
+        object_type="CLAS/OC",
+        name=class_name,
+        description="Automatically created class for benchmarking purposes",
+        parent="$TMP",
+    )
 
 
 def set_source(
@@ -168,12 +178,9 @@ def set_source(
         finally:
             client.unlock(class_uri, lock_handle)
     except Exception as e:
-        error_text = str(e)
-        error_text = error_text[error_text.index("\n") + 1 :]
-        xml_error = parse_error_xml(error_text)
         add_to_chat(
             chat,
-            f"{FEEDBACK_SOURCE_NOT_SET}\n{xml_error}",
+            f"{FEEDBACK_SOURCE_NOT_SET}\n{error_details(e)}",
         )
         success = False
     return success
@@ -224,6 +231,14 @@ def clean_longtext(longtext_html: str) -> str:
         except:
             clean_text = decoded_html
     return clean_text
+
+
+def error_details(e: Exception):
+    # abap_adt_py keeps SAP's XML response on the error
+    try:
+        return parse_error_xml(getattr(e, "response_text", ""))
+    except ET.ParseError:
+        return str(e)
 
 
 def parse_error_xml(xml_string):
@@ -286,6 +301,7 @@ def run_abap_interaction(model_name: str):
                 continue
 
             skip_remaining_steps = False
+            class_created = False
             last_message = chat[-1]
             src = last_message["content"]
 
@@ -303,8 +319,8 @@ def run_abap_interaction(model_name: str):
                 skip_remaining_steps = True
 
             if not skip_remaining_steps:
-                success = create_class(client, class_name, chat)
-                if not success:
+                class_created = create_class(client, class_name, chat)
+                if not class_created:
                     skip_remaining_steps = True
 
             if not skip_remaining_steps:
@@ -350,10 +366,11 @@ def run_abap_interaction(model_name: str):
                 if not skip_remaining_steps:
                     success = run_unit_tests(client, class_uri, chat)
 
-            try:
-                delete_class(client, class_uri)
-            except Exception as e:
-                pass
+            if class_created:
+                try:
+                    delete_class(client, class_uri)
+                except Exception as e:
+                    tqdm.tqdm.write(f"Could not delete class {class_name}: {e}")
 
         with open(filename, "w", encoding="utf-8") as file:
             file.write(json.dumps(prompt_files, indent=4, ensure_ascii=False))
