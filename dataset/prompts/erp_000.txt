@@ -8,8 +8,8 @@ define table zorg_structure {
     key supervisor_id : abap.char(20) not null;
 }
 Each employee appears at most once in ZORG_STRUCTURE.
-Every person except the CEO has exactly one supervisor. The CEO is the only person whose EMPLOYEE_ID is not listed in any SUPERVISOR_ID column value.
-If there is no clear CEO (e.g. no employees, no supervisor, circular structure) return nothing.
+Every person except the CEO has exactly one supervisor. The CEO is the only employee in ZEMP_MASTER whose EMPLOYEE_ID does not appear in the EMPLOYEE_ID column of ZORG_STRUCTURE (i.e. who has no supervisor).
+If there is no clear CEO (e.g. no employees, several employees without a supervisor, circular structure) return nothing.
 
 Example:
 " --- Inserting test data
