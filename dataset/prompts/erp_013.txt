@@ -21,5 +21,5 @@ INSERT VALUE #( carrid = 'AF' connid = '2001' fldate = '20250722' price = '170.0
 Output:
 DATA(lt_flights) = lcl_flight_helper=>get_flights_for_airline( iv_carrid = 'LH' ).
 " lt_flights:
-" 1001  2025-07-22
-" 1002  2025-07-23
+" 1001  20250722
+" 1002  20250723
