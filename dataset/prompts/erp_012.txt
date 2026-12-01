@@ -1,5 +1,5 @@
-Write an ABAP class with a static method that calculates the total revenue generated per airline based on booked flights. Return a list of all Airlines with their total revenue.
-Each booking has a price stored in the sflight table, and bookings are stored in sbook.
+Write an ABAP class with a static method that calculates the total revenue generated per airline based on booked flights. Return a list of all airlines that have bookings, with their total revenue.
+Bookings are stored in sbook; the amount of each booking is stored in its field forcuram.
 Relevant Data Tables
 define table scarr {
     key carrid : abap.char(3) not null;
