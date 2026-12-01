@@ -13,13 +13,13 @@ supervisor_ids type stringtab
 
 Example:
 Input:
-DATA(zorg_data) = VALUE STANDARD TABLE OF zorg_hierarchy WITH EMPTY KEY (
-  ( employee_id = 'A' manager_id = 'B' )
-  ( employee_id = 'B' manager_id = 'C' )
-  ( employee_id = 'C' manager_id = 'D' )
-  ( employee_id = 'D' manager_id = 'CEO' )
+DATA(zorg_data) = VALUE STANDARD TABLE OF zorg_structure WITH EMPTY KEY (
+  ( employee_id = 'A' supervisor_id = 'B' )
+  ( employee_id = 'B' supervisor_id = 'C' )
+  ( employee_id = 'C' supervisor_id = 'D' )
+  ( employee_id = 'D' supervisor_id = 'CEO' )
 ). 
-INSERT zorg_hierarchy FROM TABLE @zorg_data.
+INSERT zorg_structure FROM TABLE @zorg_data.
 Output: 
 find_management_chain( employee_id = 'A' ) => ['B', 'C', 'D', 'CEO']
 find_management_chain( employee_id = 'C' ) => ['D', 'CEO']
