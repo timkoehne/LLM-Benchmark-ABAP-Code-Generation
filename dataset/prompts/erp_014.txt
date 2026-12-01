@@ -9,8 +9,8 @@ define table sbook {
     key carrid   : abap.char(3) not null;
     key connid   : abap.numc(4) not null;
     key fldate   : abap.dats not null;
-    key bookid   : abap.char(10);
-    customid     : abap.char(10);
+    key bookid   : abap.numc(8);
+    customid     : abap.numc(8);
 }
 
 Example:
