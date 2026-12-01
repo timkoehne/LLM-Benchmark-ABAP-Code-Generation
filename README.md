@@ -5,6 +5,14 @@ Each model gets a programming task, writes an ABAP class, and the class is
 compiled and unit-tested on a real SAP system. If anything fails, the error is
 sent back to the model, which gets up to five attempts to fix it.
 
+> **Branch `fix-erp-prompts`:** this branch corrects errors in the ERP tasks:
+> field types of the SAP flight tables in the prompts (`erp_011`–`erp_015`),
+> wrong names, typos and date formats in the examples, and the missing
+> `ZFS_DATA` table definition (`erp_005`). The results in `data/` and `plots/`
+> were produced with the old prompts and are therefore removed here; the
+> published results are on `main`. Run the benchmark again to get results for
+> the corrected tasks.
+
 ## How the benchmark works
 
 **Tasks** (`dataset/prompts/`, 180 in total)
@@ -54,10 +62,10 @@ src/                 benchmark runner
   abap_interaction.py  SAP/ADT pipeline
   abap_errors.py     regexes that group SAP syntax errors into categories
 dataset/             tasks, unit tests, reference solutions, table definitions
-data/                raw results (<model>.json) and derived CSV/JSON files
+data/                task categories; a run adds raw results (<model>.json) and derived CSV/JSON files
 analysis/            scripts that turn data/ into tables and plots
   common.py          settings shared by all analysis scripts
-plots/               generated figures
+plots/               generated figures (empty until the analysis has run)
 ```
 
 ## Configuration
@@ -204,7 +212,7 @@ Everything else builds on these two files and can run in any order:
 | `calculate_code_size.py` | LOC/SLOC/LLOC of passing solutions → `data/code_size_metrics.csv` |
 | `export_csv.py` | raw numbers behind the plots → `data/export_*.csv` |
 | `list_failed_tasks.py` | tasks no model solved (console) |
-| `verify_paper_tables.py` | recomputes every number in the paper from the raw logs (console) |
+| `verify_paper_tables.py` | recomputes every number in the paper from the raw logs (console; needs the results from `main`) |
 | `plot_*.py`, `success_distribution.py`, `km_analysis*.py` | figures → `plots/` |
 
 When you add a **new model**, also add it to `MODEL_ABBREVIATIONS` in
