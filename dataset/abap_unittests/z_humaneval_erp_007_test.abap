@@ -75,7 +75,7 @@ CLASS ltcl_delivery_date_test IMPLEMENTATION.
   METHOD test_material_found_with_hol.
     " Test case: Material found, holidays in range
     " Order on Monday 2024-12-23, 3 working days, skip Christmas holidays
-    " Expected: Friday 2024-12-27 (skip 24th, 25th, 26th holidays + weekend)
+    " Expected: Thursday 2025-01-02 (skip 24th-26th and 31st/1st holidays + weekends)
 
     DATA(lv_result) = z_humaneval_erp_007=>calculate_delivery_date(
       order_date = '20241223'
@@ -84,7 +84,7 @@ CLASS ltcl_delivery_date_test IMPLEMENTATION.
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
       exp = '20250102'
-      msg = 'Should skip Christmas holidays and deliver on Friday' ).
+      msg = 'Should skip Christmas holidays and deliver on Thursday' ).
 
   ENDMETHOD.
 
@@ -181,7 +181,7 @@ CLASS ltcl_delivery_date_test IMPLEMENTATION.
 
   METHOD test_long_lead_time.
     " Test case: Long lead time spanning multiple weeks
-    " Order on Monday 2024-12-16, 10 working days = Monday 2024-12-30
+    " Order on Monday 2024-12-16, 10 working days = Monday 2025-01-06 (skipping holidays)
 
     DATA(lv_result) = z_humaneval_erp_007=>calculate_delivery_date(
       order_date = '20241216'

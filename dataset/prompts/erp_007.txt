@@ -12,13 +12,13 @@ Import:
 order_date type string,
 mat_id type string
 Return:
-delivery_date type date
+delivery_date type dats
 
 Example:
 Input:
-order_date = 2024-12-22
+order_date = '20241222'
 mat_id = 'MAT1'
 zmaterial = VALUE #( ( mat_id = 'MAT1' lead_time_days = 3 ) )
-zholidays  = VALUE #( '2024-12-24'  '2024-12-25' )
+zholidays  = VALUE #( '20241224'  '20241225' )
 Output:
-delivery_date = '2024-12-27'
+delivery_date = '20241227'
