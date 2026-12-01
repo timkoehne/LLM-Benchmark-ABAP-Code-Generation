@@ -42,7 +42,11 @@ def unittest_find_method_calls(
     default_class_name: str, unittest_file: str
 ) -> List[str]:
     test_src = get_unittest_src(unittest_file)
-    finds = list(set(re.findall(f"{default_class_name}=>.*\\(", test_src)))
+    # Match only up to the parenthesis right after the method name. A greedy
+    # ".*\(" ran to the last parenthesis of the line, so calls with nested
+    # parentheses in their arguments produced several different matches
+    # (or cut off part of the arguments when replaced).
+    finds = list(set(re.findall(f"{default_class_name}=>\\w+\\s*\\(", test_src)))
     return finds
 
 
