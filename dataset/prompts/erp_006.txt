@@ -31,7 +31,7 @@ Example Input:
 zstock = [ ("X", 3) ]
 ztransaction = [
   (1, "X", "RES", "2024-06-20", -2),
-  (2, "X", "PLO ", "2024-06-25", 1),
+  (2, "X", "PLO", "2024-06-25", 1),
   (3, "X", "RES", "2024-06-30", -3)
 ]
 Expected Output:
