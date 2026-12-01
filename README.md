@@ -5,10 +5,12 @@ Each model gets a programming task, writes an ABAP class, and the class is
 compiled and unit-tested on a real SAP system. If anything fails, the error is
 sent back to the model, which gets up to five attempts to fix it.
 
-> **Branch `fix-erp-prompts`:** this branch corrects errors in the ERP tasks:
+> **Branch `fix-erp-prompts`:** this branch corrects errors in the tasks:
 > field types of the SAP flight tables in the prompts (`erp_011`–`erp_015`),
-> wrong names, typos and date formats in the examples, and the missing
-> `ZFS_DATA` table definition (`erp_005`). The results in `data/` and `plots/`
+> prompts that contradicted their unit tests (`erp_000`, `erp_006`, `erp_008`,
+> `erp_012`, `erp_013`), wrong names, typos and date formats in the examples,
+> the missing `ZFS_DATA` table definition (`erp_005`), and two unit tests that
+> did not check the result properly (`34`, `35`). The results in `data/` and `plots/`
 > were produced with the old prompts and are therefore removed here; the
 > published results are on `main`. Run the benchmark again to get results for
 > the corrected tasks.
