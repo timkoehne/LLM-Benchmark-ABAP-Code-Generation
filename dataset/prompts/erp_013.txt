@@ -1,4 +1,4 @@
-Write an ABAP class with a static method that returns all scheduled flights for a given airline. The program should accept one airline ID as input (e.g., 'LH') and return all matching flight dates and connection numbers.
+Write an ABAP class with a static method that returns all scheduled flights for a given airline. The program should accept one airline ID as input (e.g., 'LH') and return all matching flight dates and connection numbers, sorted by flight date and then by connection number.
 Input Parameters:
 iv_carrid type abap.char(3)
 
