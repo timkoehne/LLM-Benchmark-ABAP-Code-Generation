@@ -7,7 +7,7 @@ CLASS z_humaneval_erp_011 DEFINITION
 
     " Structure for flight search results
     TYPES: BEGIN OF ty_flight_result,
-             airline_name     TYPE char40,
+             airline_name     TYPE scarr-carrname,
              departure_city   TYPE char20,
              destination_city TYPE char20,
              flight_time      TYPE i,

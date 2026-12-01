@@ -9,7 +9,7 @@ airline name, departure city, destination, time, and available seats as a table
 Relevant Data Table
 define table scarr {
     key carrid : abap.char(3) not null;
-    carrname   : abap.char(40);
+    carrname   : abap.char(20);
 }
 define table spfli {
     key carrid : abap.char(3) not null;
@@ -22,7 +22,7 @@ define table sflight {
     key carrid   : abap.char(3) not null;
     key connid   : abap.numc(4) not null;
     key fldate   : abap.dats not null;
-    price        : abap.curr(10,2);
+    price        : abap.curr(15,2);
     currency     : abap.cuky;
     seatsmax     : abap.int4;
     seatsocc     : abap.int4;
