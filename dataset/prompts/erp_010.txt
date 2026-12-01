@@ -16,6 +16,6 @@ INSERT VALUE #( customer_id = '0000000003' name = 'Robert Martin' ) INTO zcustom
 Output:
 DATA(results) = zcl_customer_search=>find_by_pattern( iv_pattern = 'John' ).
 LOOP AT results INTO DATA(row).
-  WRITE: / row-kundennr, row-name. 
+  WRITE: / row-customer_id, row-name. 
 ENDLOOP.
 " This should find ( customer_id = '0000000001' name = 'John Smith' ) and ( customer_id = '0000000002' name = 'Alice Johnson' )
