@@ -7,7 +7,7 @@ define table sflight {
     key carrid   : abap.char(3) not null;
     key connid   : abap.numc(4) not null;
     key fldate   : abap.dats not null;
-    price        : abap.curr(10,2);
+    price        : abap.curr(15,2);
     currency     : abap.cuky;
     seatsmax     : abap.int4;
     seatsocc     : abap.int4;
