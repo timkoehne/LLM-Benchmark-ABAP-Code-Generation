@@ -37,7 +37,7 @@ Processing Rules
     - Extract first letters of each word (max 2 characters)
     - If region is unknown or cannot be abbreviated, use 'XX'
 4. Customer type mapping: 
-    - 'Business_ Customer ' → 'B', 'Private_Customer → 'P'
+    - 'Business_Customer' → 'B', 'Private_Customer' → 'P'
     - Unknown types → 'X'
 5. ID number should be formatted as 5-digit string with leading zeros
 
@@ -45,7 +45,7 @@ Example:
 DATA(lv_id)    = generate_customer_id(
   country      = 'Germany'
   region       = 'North Rhine-Westphalia'
-  customer_id  = 'Private_Customer'
+  customer_type = 'Private_Customer'
   digit_id     = 123
 ).
 " Result: '0049NWP00123'
