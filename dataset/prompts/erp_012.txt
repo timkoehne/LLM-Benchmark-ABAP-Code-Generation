@@ -1,4 +1,4 @@
-Write an ABAP class with a static method that calculates the total revenue generated per airline based on booked flights. Return a list of all Airlines with t heir total revenue.
+Write an ABAP class with a static method that calculates the total revenue generated per airline based on booked flights. Return a list of all Airlines with their total revenue.
 Each booking has a price stored in the sflight table, and bookings are stored in sbook.
 Relevant Data Tables
 define table scarr {
@@ -34,7 +34,7 @@ INSERT VALUE #( carrid = 'LH' connid = '1002' fldate = '20250723' bookid = 'B003
 INSERT VALUE #( carrid = 'AF' connid = '2001' fldate = '20250722' bookid = 'B004' forcuram = '200.00' ) INTO sbook.
 INSERT VALUE #( carrid = 'AF' connid = '2001' fldate = '20250722' bookid = 'B005' forcuram = '180.00' ) INTO sbook.
 Output:
-DATA(lt_result)  = lo_revenue->get_total_revenue_by_airline( ).
+DATA(lt_result) = zcl_airline_revenue=>get_total_revenue_by_airline( ).
 " lt_result:
 " Lufthansa     420.00
 " Air France    380.00
