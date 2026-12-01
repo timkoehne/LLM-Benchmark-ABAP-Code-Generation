@@ -1,10 +1,10 @@
 Write an ABAP class with a static method.  
 Given the transactions in ztransaction and the stock in zstock, calculate the available stock for a given material mat_id.
-- Starting from the current stock in zstock, simulate stock over time in order of date.
+- Starting from the current stock in zstock, simulate stock over time in order of date. A material that is not in zstock has a stock of 0.
 - The transaction types are "PLO" for a Planned Order and "RES" for a Reservation.
 - For each ztransaction entry with matching material, adjust available stock accordingly.
 - If stock drops below zero, create a new planning order with
-   - id: 99999 as a temporary entry
+   - id: 999999 as a temporary entry
    - transaction type: "PLO"
    - Quantity: shortage amount (positive number)
    - Date: date when shortage occurs
