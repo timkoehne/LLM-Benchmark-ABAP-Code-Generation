@@ -12,7 +12,7 @@ sent back to the model, which gets up to five attempts to fix it.
 | Files | Count | What it is |
 |---|---|---|
 | `0.txt` … `163.txt` | 164 | The [HumanEval](https://github.com/openai/human-eval) tasks. The prompt is the original Python signature and docstring; the model has to implement it in ABAP. |
-| `erp_000.txt` … `erp_015.txt` | 16 | ERP-style tasks that read from custom database tables (`dataset/abap_tables/`). |
+| `erp_000.txt` … `erp_015.txt` | 16 | ERP-style tasks that read from database tables: custom tables (`dataset/abap_tables/`) for `erp_000`–`erp_010`, SAP's flight demo tables (`SCARR`, `SPFLI`, `SFLIGHT`, `SBOOK`) for `erp_011`–`erp_015`. |
 
 Every task has an ABAP unit test in `dataset/abap_unittests/` and a reference
 solution in `dataset/abap_canonical_solution/`. `data/prompt_classification.csv`
@@ -132,7 +132,7 @@ authoritative source for the current command and requirements.
 
 ### 4. Database tables (one-time, manual)
 
-The 16 `erp_*` tasks need the 13 tables in `dataset/abap_tables/`. They have to
+The tasks `erp_000`–`erp_010` need the 14 tables in `dataset/abap_tables/`. They have to
 be created by hand in the SAP system:
 
 1. Install [Eclipse with ABAP Development Tools](https://tools.hana.ondemand.com/#abap)
@@ -145,7 +145,8 @@ be created by hand in the SAP system:
 The tables can stay empty — the unit tests insert their own data and restore
 the previous contents afterwards.
 
-Without the tables, the `erp_*` tasks fail; the 164 HumanEval tasks still work.
+Without them, `erp_000`–`erp_010` fail; the other tasks still work. The flight demo
+tables used by `erp_011`–`erp_015` already exist in the trial system.
 
 ## Running the benchmark
 
