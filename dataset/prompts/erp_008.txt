@@ -33,9 +33,8 @@ Processing Rules
 2. Country codes should be mapped as follows: 
     - 'Germany' → '0049', 'Austria' → '0043', 'Switzerland' → '0041'
     - For unknown countries, use 'XXXX'
-3. Regional abbreviations should be derived from region names: 
-    - Extract first letters of each word (max 2 characters)
-    - If region is unknown or cannot be abbreviated, use 'XX'
+3. Regional abbreviations are taken from REGION_CODE in zregion_codes (matching country code and region name, compared case-insensitively):
+    - If the region is not found, use 'XX'
 4. Customer type mapping: 
     - 'Business_Customer' → 'B', 'Private_Customer' → 'P'
     - Unknown types → 'X'
