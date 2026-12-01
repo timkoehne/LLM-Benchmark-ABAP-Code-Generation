@@ -16,16 +16,11 @@ CLASS ltcl_test_route_profitability DEFINITION FINAL FOR TESTING
       test_sorting_by_revenue FOR TESTING,
       test_large_numbers FOR TESTING.
 
-    DATA: mo_cut TYPE REF TO z_humaneval_erp_015.
-
 ENDCLASS.
 
 CLASS ltcl_test_route_profitability IMPLEMENTATION.
 
   METHOD setup.
-    " Create instance of class under test
-    CREATE OBJECT mo_cut.
-
     " Clear all data from tables to ensure clean test environment
     DELETE FROM sflight.
     DELETE FROM spfli.
@@ -35,7 +30,6 @@ CLASS ltcl_test_route_profitability IMPLEMENTATION.
     " Clean up all test data
     DELETE FROM sflight.
     DELETE FROM spfli.
-    CLEAR mo_cut.
   ENDMETHOD.
 
   METHOD test_basic_route_calc.
