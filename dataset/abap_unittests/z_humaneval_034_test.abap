@@ -17,6 +17,7 @@ CLASS lt_humaneval_034 IMPLEMENTATION.
 
     DATA(expected) = VALUE int4_table( ( 0 ) ( 2 ) ( 3 ) ( 5 ) ( 9 ) ( 123 ) ).
 
+    cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
 ENDCLASS.
