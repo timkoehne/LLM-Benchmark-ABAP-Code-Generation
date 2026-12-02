@@ -26,7 +26,6 @@ CLASS z_humaneval_036_demo IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD check_78.
-    DATA(lo_fizz_buzz) = NEW z_humaneval_036( ).
     cl_abap_unit_assert=>assert_equals(
       act = z_humaneval_036=>fizz_buzz( 78 )
       exp = 2
@@ -35,7 +34,6 @@ CLASS z_humaneval_036_demo IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD check_79.
-    DATA(lo_fizz_buzz) = NEW z_humaneval_036( ).
     cl_abap_unit_assert=>assert_equals(
       act = z_humaneval_036=>fizz_buzz( 79 )
       exp = 3
@@ -44,7 +42,6 @@ CLASS z_humaneval_036_demo IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD check_100.
-    DATA(lo_fizz_buzz) = NEW z_humaneval_036( ).
     cl_abap_unit_assert=>assert_equals(
       act = z_humaneval_036=>fizz_buzz( 100 )
       exp = 3
@@ -53,7 +50,6 @@ CLASS z_humaneval_036_demo IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD check_200.
-    DATA(lo_fizz_buzz) = NEW z_humaneval_036( ).
     cl_abap_unit_assert=>assert_equals(
       act = z_humaneval_036=>fizz_buzz( 200 )
       exp = 6
@@ -62,7 +58,6 @@ CLASS z_humaneval_036_demo IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD check_4000.
-    DATA(lo_fizz_buzz) = NEW z_humaneval_036( ).
     cl_abap_unit_assert=>assert_equals(
       act = z_humaneval_036=>fizz_buzz( 4000 )
       exp = 192
@@ -71,7 +66,6 @@ CLASS z_humaneval_036_demo IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD check_10000.
-    DATA(lo_fizz_buzz) = NEW z_humaneval_036( ).
     cl_abap_unit_assert=>assert_equals(
       act = z_humaneval_036=>fizz_buzz( 10000 )
       exp = 639
@@ -80,7 +74,6 @@ CLASS z_humaneval_036_demo IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD check_100000.
-    DATA(lo_fizz_buzz) = NEW z_humaneval_036( ).
     cl_abap_unit_assert=>assert_equals(
       act = z_humaneval_036=>fizz_buzz( 100000 )
       exp = 8026
