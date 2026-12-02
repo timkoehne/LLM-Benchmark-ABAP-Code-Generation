@@ -111,8 +111,15 @@ def create_test_class_include(client: AdtClient, class_name: str, class_uri: str
         client.unlock(class_uri, lock_handle)
 
 
+def only_errors(syntaxcheck_results):
+    # The syntax check also returns warnings ("W") and infos ("I"), e.g.
+    # "The regex standard POSIX is deprecated". They do not stop activation,
+    # so they must not fail the check.
+    return [r for r in syntaxcheck_results if r.get("type") not in ("W", "I")]
+
+
 def syntax_check(client: AdtClient, class_uri: str, src: str, chat) -> bool:
-    syntaxcheck_results = client.syntax_check(class_uri, class_uri, src)
+    syntaxcheck_results = only_errors(client.syntax_check(class_uri, class_uri, src))
     if len(syntaxcheck_results) > 0:
         add_to_chat(
             chat,
@@ -125,7 +132,7 @@ def syntax_check(client: AdtClient, class_uri: str, src: str, chat) -> bool:
 
 
 def syntax_check_unittest(client: AdtClient, class_uri: str, src: str, chat) -> bool:
-    syntaxcheck_results = client.syntax_check(class_uri, class_uri, src)
+    syntaxcheck_results = only_errors(client.syntax_check(class_uri, class_uri, src))
     if len(syntaxcheck_results) > 0:
         add_to_chat(
             chat,
