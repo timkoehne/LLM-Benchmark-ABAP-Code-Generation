@@ -10,7 +10,10 @@ sent back to the model, which gets up to five attempts to fix it.
 > prompts that contradicted their unit tests (`erp_000`, `erp_006`, `erp_008`,
 > `erp_012`, `erp_013`), wrong names, typos and date formats in the examples,
 > the missing `ZFS_DATA` table definition (`erp_005`), and two unit tests that
-> did not check the result properly (`34`, `35`). The results in `data/` and `plots/`
+> did not check the result properly (`34`, `35`). It also fixes two pipeline
+> bugs: the unit test call was rewritten with a greedy regex, which made 11
+> tasks unsolvable, and syntax-check warnings (e.g. "POSIX is deprecated")
+> counted as failures. The results in `data/` and `plots/`
 > were produced with the old prompts and are therefore removed here; the
 > published results are on `main`. Run the benchmark again to get results for
 > the corrected tasks.
