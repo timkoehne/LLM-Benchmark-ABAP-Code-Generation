@@ -4,7 +4,7 @@ CLASS z_humaneval_023 DEFINITION
   CREATE PUBLIC.
 
   PUBLIC SECTION.
-    CLASS-METHODS strlen
+    CLASS-METHODS string_length
       IMPORTING
         VALUE(string) TYPE string
       RETURNING
@@ -15,7 +15,7 @@ ENDCLASS.
 
 CLASS z_humaneval_023 IMPLEMENTATION.
 
-  METHOD strlen.
+  METHOD string_length.
     length = numofchar( string ).
   ENDMETHOD.
 

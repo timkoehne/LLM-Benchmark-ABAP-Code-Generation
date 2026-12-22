@@ -17,7 +17,9 @@ sent back to the model, which gets up to five attempts to fix it.
 > any table type for a plain list works (before, e.g. `WITH EMPTY KEY` was
 > rejected), and results compared directly are converted to a fixed type. Test
 > `20` allows two equal numbers, test `21` checks the number of rows, and
-> prompt `22` says that the values are strings. It also fixes two pipeline
+> prompt `22` says that the values are strings. In task `23` the function is
+> called `string_length` instead of `strlen`: `strlen` is a built-in function in
+> ABAP, and a method of that name calls itself. It also fixes two pipeline
 > bugs: the unit test call was rewritten with a greedy regex, which made 11
 > tasks unsolvable, and syntax-check warnings (e.g. "POSIX is deprecated")
 > counted as failures. The results in `data/` and `plots/`

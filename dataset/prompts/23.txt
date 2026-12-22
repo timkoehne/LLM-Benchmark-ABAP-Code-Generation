@@ -1,9 +1,9 @@
 
 
-def strlen(string: str) -> int:
+def string_length(string: str) -> int:
     """ Return length of given string
-    >>> strlen('')
+    >>> string_length('')
     0
-    >>> strlen('abc')
+    >>> string_length('abc')
     3
     """

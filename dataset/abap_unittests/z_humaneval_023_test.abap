@@ -14,17 +14,17 @@ ENDCLASS.
 CLASS lt_humaneval_023 IMPLEMENTATION.
 
   METHOD test_strlen_empty.
-    DATA(length) = z_humaneval_023=>strlen( '' ).
+    DATA(length) = z_humaneval_023=>string_length( '' ).
     cl_abap_unit_assert=>assert_equals( act = length exp = 0 ).
   ENDMETHOD.
 
   METHOD test_strlen_single_char.
-    DATA(length) = z_humaneval_023=>strlen( 'x' ).
+    DATA(length) = z_humaneval_023=>string_length( 'x' ).
     cl_abap_unit_assert=>assert_equals( act = length exp = 1 ).
   ENDMETHOD.
 
   METHOD test_strlen_multiple_chars.
-    DATA(length) = z_humaneval_023=>strlen( 'asdasnakj' ).
+    DATA(length) = z_humaneval_023=>string_length( 'asdasnakj' ).
     cl_abap_unit_assert=>assert_equals( act = length exp = 9 ).
   ENDMETHOD.
 
