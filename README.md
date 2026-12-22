@@ -1,3 +1,8 @@
+> **Note:** The tasks and results on this branch are the ones used in the paper.
+> Corrected tasks are on the branch
+> [`fix-benchmark-tasks`](https://github.com/timkoehne/LLM-Benchmark-ABAP-Code-Generation/tree/fix-benchmark-tasks).
+> There are no results for them yet.
+
 # LLM-Benchmark-ABAP-Code-Generation
 
 A benchmark that measures how well large language models write **ABAP** code.
