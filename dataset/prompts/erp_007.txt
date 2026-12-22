@@ -16,9 +16,10 @@ delivery_date type dats
 
 Example:
 Input:
-order_date = '20241222'
-mat_id = 'MAT1'
 INSERT zmaterial FROM @( VALUE #( mat_id = 'MAT1' lead_time_days = 3 ) ).
 INSERT zholiday FROM TABLE @( VALUE #( ( holiday_date = '20241224' ) ( holiday_date = '20241225' ) ) ).
 Output:
-delivery_date = '20241227'
+DATA(lv_delivery_date) = zcl_delivery_date=>calculate_delivery_date(
+  order_date = '20241222'
+  mat_id     = 'MAT1' ).
+" lv_delivery_date: 20241227

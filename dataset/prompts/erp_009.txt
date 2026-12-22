@@ -16,12 +16,15 @@ define table zsales_aggr {
 }
 
 Example:
-Input data in zsales_positions:
-1, 'SMITH', 'LAPTOP', 'USD', 1000.00
-2, 'SMITH', 'LAPTOP', 'USD', 500.00
-3, 'JONES', 'MOUSE', 'USD', 50.00
-4, 'JONES', 'LAPTOP', 'USD', 800.00
-Output data in zsales_aggr:
-'SMITH', 'LAPTOP', 'USD', 1500.00
-'JONES', 'LAPTOP', 'USD', 800.00
-'JONES', 'MOUSE', 'USD', 50.00
+Input:
+INSERT zsales_positions FROM TABLE @( VALUE #(
+  ( zid = 1 zname = 'SMITH' zarticle = 'LAPTOP' zcurrency = 'USD' zrev = '1000.00' )
+  ( zid = 2 zname = 'SMITH' zarticle = 'LAPTOP' zcurrency = 'USD' zrev = '500.00' )
+  ( zid = 3 zname = 'JONES' zarticle = 'MOUSE'  zcurrency = 'USD' zrev = '50.00' )
+  ( zid = 4 zname = 'JONES' zarticle = 'LAPTOP' zcurrency = 'USD' zrev = '800.00' ) ) ).
+Output:
+zcl_sales_aggregation=>process_sales_aggregation( ).
+" zsales_aggr afterwards:
+" SMITH, LAPTOP, USD, 1500.00
+" JONES, LAPTOP, USD, 800.00
+" JONES, MOUSE,  USD, 50.00

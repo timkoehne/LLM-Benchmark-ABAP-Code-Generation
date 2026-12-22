@@ -19,6 +19,6 @@ INSERT zorg_structure FROM TABLE @( VALUE #(
   ( employee_id = 'C' supervisor_id = 'D' )
   ( employee_id = 'D' supervisor_id = 'CEO' ) ) ).
 Output: 
-find_management_chain( employee_id = 'A' ) => ['B', 'C', 'D', 'CEO']
-find_management_chain( employee_id = 'C' ) => ['D', 'CEO']
-find_management_chain( employee_id = 'CEO' ) => []
+DATA(lt_chain_a) = zcl_management_chain=>find_management_chain( employee_id = 'A' ).     " => B, C, D, CEO
+DATA(lt_chain_c) = zcl_management_chain=>find_management_chain( employee_id = 'C' ).     " => D, CEO
+DATA(lt_chain_ceo) = zcl_management_chain=>find_management_chain( employee_id = 'CEO' ). " => empty table
