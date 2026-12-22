@@ -204,6 +204,7 @@ Everything else builds on these two files and can run in any order:
 | `calculate_code_size.py` | LOC/SLOC/LLOC of passing solutions → `data/code_size_metrics.csv` |
 | `export_csv.py` | raw numbers behind the plots → `data/export_*.csv` |
 | `list_failed_tasks.py` | tasks no model solved (console) |
+| `interface_mismatch.py` | success on tasks where the generated interface often did not match the unit test (console) |
 | `verify_paper_tables.py` | recomputes every number in the paper from the raw logs (console) |
 | `plot_*.py`, `success_distribution.py`, `km_analysis*.py` | figures → `plots/` |
 
