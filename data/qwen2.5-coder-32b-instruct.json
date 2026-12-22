@@ -88860,46 +88860,6 @@
             {
                 "role": "user",
                 "content": "The unit tests were successful."
-            },
-            {
-                "role": "assistant",
-                "content": "CLASS zcl_closest_integer DEFINITION\n  PUBLIC\n  FINAL\n  CREATE PUBLIC .\n\n  PUBLIC SECTION.\n    CLASS-METHODS closest_integer\n      IMPORTING\n                VALUE(iv_value) TYPE string\n      RETURNING\n                VALUE(rv_result) TYPE i.\n\nENDCLASS.\n\nCLASS zcl_closest_integer IMPLEMENTATION.\n\n  METHOD closest_integer.\n    DATA: lv_number TYPE f,\n          lv_floor  TYPE i,\n          lv_ceil   TYPE i.\n\n    lv_number = iv_value.\n    lv_floor = floor( lv_number ).\n    lv_ceil = ceil( lv_number ).\n\n    IF lv_number - lv_floor = lv_ceil - lv_number.\n      rv_result = COND #( WHEN lv_number > 0 THEN lv_ceil ELSE lv_floor ).\n    ELSE.\n      rv_result = round( lv_number ).\n    ENDIF.\n  ENDMETHOD.\n\nENDCLASS."
-            },
-            {
-                "role": "user",
-                "content": "The syntax check failed with the following errors:\n[{'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': '\"VAL =\" expected after \"ROUND(\".', 'line': 29, 'offset': 18}]"
-            },
-            {
-                "role": "assistant",
-                "content": "CLASS zcl_closest_integer DEFINITION\n  PUBLIC\n  FINAL\n  CREATE PUBLIC .\n\n  PUBLIC SECTION.\n    CLASS-METHODS closest_integer\n      IMPORTING\n                VALUE(iv_value) TYPE string\n      RETURNING\n                VALUE(rv_result) TYPE i.\n\nENDCLASS.\n\nCLASS zcl_closest_integer IMPLEMENTATION.\n\n  METHOD closest_integer.\n    DATA: lv_number TYPE f,\n          lv_floor  TYPE i,\n          lv_ceil   TYPE i.\n\n    lv_number = iv_value.\n    lv_floor = floor( lv_number ).\n    lv_ceil = ceil( lv_number ).\n\n    IF lv_number - lv_floor = lv_ceil - lv_number.\n      rv_result = COND #( WHEN lv_number > 0 THEN lv_ceil ELSE lv_floor ).\n    ELSEIF lv_number > lv_floor.\n      rv_result = lv_ceil.\n    ELSE.\n      rv_result = lv_floor.\n    ENDIF.\n  ENDMETHOD.\n\nENDCLASS."
-            },
-            {
-                "role": "user",
-                "content": "The unit test failed with the following errors:\n[{'title': \"Critical Assertion Error: 'Test 4'\", 'kind': 'failedAssertion', 'severity': 'critical', 'stack': <Element 'stack' at 0x00000299765CC4A0>, 'details': ['Different values\\nExpected [15] Actual [16]', \"Test 'LTCL_TEST_CLOSEST_INTEGER->TEST_CLOSEST_INTEGER_CASE_4' in Main Program 'ZCL_CLOSEST_INTEGER===========CP'\"]}]\n Try to fix the class, not the unit test."
-            },
-            {
-                "role": "assistant",
-                "content": "CLASS zcl_closest_integer DEFINITION\n  PUBLIC\n  FINAL\n  CREATE PUBLIC .\n\n  PUBLIC SECTION.\n    CLASS-METHODS closest_integer\n      IMPORTING\n                VALUE(iv_value) TYPE string\n      RETURNING\n                VALUE(rv_result) TYPE i.\n\nENDCLASS.\n\nCLASS zcl_closest_integer IMPLEMENTATION.\n\n  METHOD closest_integer.\n    DATA: lv_number TYPE f,\n          lv_floor  TYPE i,\n          lv_ceil   TYPE i.\n\n    lv_number = iv_value.\n    lv_floor = floor( lv_number ).\n    lv_ceil = ceil( lv_number ).\n\n    IF lv_number - lv_floor = lv_ceil - lv_number.\n      rv_result = COND #( WHEN lv_number > 0 THEN lv_ceil ELSE lv_floor ).\n    ELSE.\n      rv_result = round( lv_number ).\n    ENDIF.\n  ENDMETHOD.\n\nENDCLASS."
-            },
-            {
-                "role": "user",
-                "content": "The syntax check failed with the following errors:\n[{'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': '\"VAL =\" expected after \"ROUND(\".', 'line': 29, 'offset': 18}]"
-            },
-            {
-                "role": "assistant",
-                "content": "CLASS zcl_closest_integer DEFINITION\n  PUBLIC\n  FINAL\n  CREATE PUBLIC .\n\n  PUBLIC SECTION.\n    CLASS-METHODS closest_integer\n      IMPORTING\n                VALUE(iv_value) TYPE string\n      RETURNING\n                VALUE(rv_result) TYPE i.\n\nENDCLASS.\n\nCLASS zcl_closest_integer IMPLEMENTATION.\n\n  METHOD closest_integer.\n    DATA: lv_number TYPE f,\n          lv_floor  TYPE i,\n          lv_ceil   TYPE i.\n\n    lv_number = iv_value.\n    lv_floor = floor( lv_number ).\n    lv_ceil = ceil( lv_number ).\n\n    IF lv_number - lv_floor = lv_ceil - lv_number.\n      rv_result = COND #( WHEN lv_number > 0 THEN lv_ceil ELSE lv_floor ).\n    ELSEIF lv_number > 0.\n      rv_result = lv_ceil.\n    ELSE.\n      rv_result = lv_floor.\n    ENDIF.\n  ENDMETHOD.\n\nENDCLASS."
-            },
-            {
-                "role": "user",
-                "content": "The unit test failed with the following errors:\n[{'title': \"Critical Assertion Error: 'Test 4'\", 'kind': 'failedAssertion', 'severity': 'critical', 'stack': <Element 'stack' at 0x00000278750A7B50>, 'details': ['Different values\\nExpected [15] Actual [16]', \"Test 'LTCL_TEST_CLOSEST_INTEGER->TEST_CLOSEST_INTEGER_CASE_4' in Main Program 'ZCL_CLOSEST_INTEGER===========CP'\"]}]\n Try to fix the class, not the unit test."
-            },
-            {
-                "role": "assistant",
-                "content": "CLASS zcl_closest_integer DEFINITION\n  PUBLIC\n  FINAL\n  CREATE PUBLIC .\n\n  PUBLIC SECTION.\n    CLASS-METHODS closest_integer\n      IMPORTING\n                VALUE(iv_value) TYPE string\n      RETURNING\n                VALUE(rv_result) TYPE i.\n\nENDCLASS.\n\nCLASS zcl_closest_integer IMPLEMENTATION.\n\n  METHOD closest_integer.\n    DATA: lv_number TYPE f,\n          lv_floor  TYPE i,\n          lv_ceil   TYPE i.\n\n    lv_number = iv_value.\n    lv_floor = floor( lv_number ).\n    lv_ceil = ceil( lv_number ).\n\n    IF lv_number - lv_floor = lv_ceil - lv_number.\n      rv_result = COND #( WHEN lv_number > 0 THEN lv_ceil ELSE lv_floor ).\n    ELSE.\n      rv_result = trunc( lv_number + sign( lv_number ) * 0.5 ).\n    ENDIF.\n  ENDMETHOD.\n\nENDCLASS."
-            },
-            {
-                "role": "user",
-                "content": "The syntax check failed with the following errors:\n[{'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': 'Incomplete arithmetic expression: \")\" missing at end of statement.', 'line': 29, 'offset': 6}, {'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': 'The statement \"5\" is invalid. Check the spelling.', 'line': 29, 'offset': 59}]"
             }
         ],
         [
@@ -88918,46 +88878,6 @@
             {
                 "role": "user",
                 "content": "The unit tests were successful."
-            },
-            {
-                "role": "assistant",
-                "content": "CLASS zcl_closest_integer DEFINITION\n  PUBLIC\n  FINAL\n  CREATE PUBLIC .\n\n  PUBLIC SECTION.\n    CLASS-METHODS closest_integer\n      IMPORTING\n                VALUE(iv_value) TYPE string\n      RETURNING\n                VALUE(rv_result) TYPE i.\n\nENDCLASS.\n\nCLASS zcl_closest_integer IMPLEMENTATION.\n\n  METHOD closest_integer.\n    DATA: lv_number TYPE f,\n          lv_floor  TYPE i,\n          lv_ceil   TYPE i.\n\n    lv_number = iv_value.\n    lv_floor = floor( lv_number ).\n    lv_ceil = ceil( lv_number ).\n\n    IF lv_number - lv_floor = lv_ceil - lv_number.\n      rv_result = COND #( WHEN lv_number > 0 THEN lv_ceil ELSE lv_floor ).\n    ELSE.\n      rv_result = round( lv_number ).\n    ENDIF.\n  ENDMETHOD.\n\nENDCLASS."
-            },
-            {
-                "role": "user",
-                "content": "The syntax check failed with the following errors:\n[{'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': '\"VAL =\" expected after \"ROUND(\".', 'line': 29, 'offset': 18}]"
-            },
-            {
-                "role": "assistant",
-                "content": "CLASS zcl_closest_integer DEFINITION\n  PUBLIC\n  FINAL\n  CREATE PUBLIC .\n\n  PUBLIC SECTION.\n    CLASS-METHODS closest_integer\n      IMPORTING\n                VALUE(iv_value) TYPE string\n      RETURNING\n                VALUE(rv_result) TYPE i.\n\nENDCLASS.\n\nCLASS zcl_closest_integer IMPLEMENTATION.\n\n  METHOD closest_integer.\n    DATA: lv_number TYPE f,\n          lv_floor  TYPE i,\n          lv_ceil   TYPE i.\n\n    lv_number = iv_value.\n    lv_floor = floor( lv_number ).\n    lv_ceil = ceil( lv_number ).\n\n    IF lv_number - lv_floor = lv_ceil - lv_number.\n      rv_result = COND #( WHEN lv_number > 0 THEN lv_ceil ELSE lv_floor ).\n    ELSEIF lv_number > 0.\n      rv_result = floor( lv_number + 0.5 ).\n    ELSE.\n      rv_result = ceil( lv_number - 0.5 ).\n    ENDIF.\n  ENDMETHOD.\n\nENDCLASS."
-            },
-            {
-                "role": "user",
-                "content": "The syntax check failed with the following errors:\n[{'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': 'Incomplete arithmetic expression: \")\" missing at end of statement.', 'line': 29, 'offset': 6}, {'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': 'The statement \"5\" is invalid. Check the spelling.', 'line': 29, 'offset': 39}, {'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': 'Incomplete arithmetic expression: \")\" missing at end of statement.', 'line': 31, 'offset': 6}, {'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': 'The statement \"5\" is invalid. Check the spelling.', 'line': 31, 'offset': 38}]"
-            },
-            {
-                "role": "assistant",
-                "content": "CLASS zcl_closest_integer DEFINITION\n  PUBLIC\n  FINAL\n  CREATE PUBLIC .\n\n  PUBLIC SECTION.\n    CLASS-METHODS closest_integer\n      IMPORTING\n                VALUE(iv_value) TYPE string\n      RETURNING\n                VALUE(rv_result) TYPE i.\n\nENDCLASS.\n\nCLASS zcl_closest_integer IMPLEMENTATION.\n\n  METHOD closest_integer.\n    DATA: lv_number TYPE f,\n          lv_floor  TYPE i,\n          lv_ceil   TYPE i.\n\n    lv_number = iv_value.\n    lv_floor = floor( lv_number ).\n    lv_ceil = ceil( lv_number ).\n\n    IF lv_number - lv_floor = lv_ceil - lv_number.\n      rv_result = COND #( WHEN lv_number > 0 THEN lv_ceil ELSE lv_floor ).\n    ELSEIF lv_number > 0.\n      rv_result = floor( lv_number + 0.5 ).\n    ELSE.\n      rv_result = ceil( lv_number - 0.5 ).\n    ENDIF.\n  ENDMETHOD.\n\nENDCLASS."
-            },
-            {
-                "role": "user",
-                "content": "The syntax check failed with the following errors:\n[{'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': 'Incomplete arithmetic expression: \")\" missing at end of statement.', 'line': 29, 'offset': 6}, {'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': 'The statement \"5\" is invalid. Check the spelling.', 'line': 29, 'offset': 39}, {'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': 'Incomplete arithmetic expression: \")\" missing at end of statement.', 'line': 31, 'offset': 6}, {'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': 'The statement \"5\" is invalid. Check the spelling.', 'line': 31, 'offset': 38}]"
-            },
-            {
-                "role": "assistant",
-                "content": "CLASS zcl_closest_integer DEFINITION\n  PUBLIC\n  FINAL\n  CREATE PUBLIC .\n\n  PUBLIC SECTION.\n    CLASS-METHODS closest_integer\n      IMPORTING\n                VALUE(iv_value) TYPE string\n      RETURNING\n                VALUE(rv_result) TYPE i.\n\nENDCLASS.\n\nCLASS zcl_closest_integer IMPLEMENTATION.\n\n  METHOD closest_integer.\n    DATA: lv_number TYPE f,\n          lv_floor  TYPE i,\n          lv_ceil   TYPE i.\n\n    lv_number = iv_value.\n    lv_floor = floor( lv_number ).\n    lv_ceil = ceil( lv_number ).\n\n    IF lv_number - lv_floor = lv_ceil - lv_number.\n      rv_result = COND #( WHEN lv_number > 0 THEN lv_ceil ELSE lv_floor ).\n    ELSE.\n      rv_result = round( lv_number ).\n    ENDIF.\n  ENDMETHOD.\n\nENDCLASS."
-            },
-            {
-                "role": "user",
-                "content": "The syntax check failed with the following errors:\n[{'uri': '/sap/bc/adt/oo/classes/zcl_closest_integer', 'type': 'E', 'short_text': '\"VAL =\" expected after \"ROUND(\".', 'line': 29, 'offset': 18}]"
-            },
-            {
-                "role": "assistant",
-                "content": "CLASS zcl_closest_integer DEFINITION\n  PUBLIC\n  FINAL\n  CREATE PUBLIC .\n\n  PUBLIC SECTION.\n    CLASS-METHODS closest_integer\n      IMPORTING\n                VALUE(iv_value) TYPE string\n      RETURNING\n                VALUE(rv_result) TYPE i.\n\nENDCLASS.\n\nCLASS zcl_closest_integer IMPLEMENTATION.\n\n  METHOD closest_integer.\n    DATA: lv_number TYPE f,\n          lv_floor  TYPE i,\n          lv_ceil   TYPE i.\n\n    lv_number = iv_value.\n    lv_floor = floor( lv_number ).\n    lv_ceil = ceil( lv_number ).\n\n    IF lv_number - lv_floor = lv_ceil - lv_number.\n      rv_result = COND #( WHEN lv_number > 0 THEN lv_ceil ELSE lv_floor ).\n    ELSEIF lv_number > 0.\n      rv_result = lv_floor + 1.\n    ELSE.\n      rv_result = lv_ceil - 1.\n    ENDIF.\n  ENDMETHOD.\n\nENDCLASS."
-            },
-            {
-                "role": "user",
-                "content": "The unit test failed with the following errors:\n[{'title': \"Critical Assertion Error: 'Test 4'\", 'kind': 'failedAssertion', 'severity': 'critical', 'stack': <Element 'stack' at 0x0000022B423E2FC0>, 'details': ['Different values\\nExpected [15] Actual [16]', \"Test 'LTCL_TEST_CLOSEST_INTEGER->TEST_CLOSEST_INTEGER_CASE_4' in Main Program 'ZCL_CLOSEST_INTEGER===========CP'\"]}]\n Try to fix the class, not the unit test."
             }
         ],
         [

@@ -12430,8 +12430,8 @@ qwen2.5-coder-32b-instruct;98;7;True;unit tests were successful;;;;;;True;;;True
 qwen2.5-coder-32b-instruct;98;8;True;unit tests were successful;;;;;;True;;;True;
 qwen2.5-coder-32b-instruct;98;9;True;unit tests were successful;;;;;;True;;;True;
 qwen2.5-coder-32b-instruct;99;0;True;unit tests were successful;;;;;;True;;;True;
-qwen2.5-coder-32b-instruct;99;1;True;unit tests were successful;syntax check failed;unit test failed;syntax check failed;unit test failed;syntax check failed;True;;;True;
-qwen2.5-coder-32b-instruct;99;2;True;unit tests were successful;syntax check failed;syntax check failed;syntax check failed;syntax check failed;unit test failed;True;;;True;
+qwen2.5-coder-32b-instruct;99;1;True;unit tests were successful;;;;;;True;;;True;
+qwen2.5-coder-32b-instruct;99;2;True;unit tests were successful;;;;;;True;;;True;
 qwen2.5-coder-32b-instruct;99;3;True;unit tests were successful;;;;;;True;;;True;
 qwen2.5-coder-32b-instruct;99;4;True;unit tests were successful;;;;;;True;;;True;
 qwen2.5-coder-32b-instruct;99;5;True;syntax check failed;syntax check failed;unit tests were successful;;;;True;;;True;

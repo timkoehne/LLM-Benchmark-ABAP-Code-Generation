@@ -38160,10 +38160,6 @@
                 "\".\", \"TO\", \"FROM\", \"STEP\", \"WHERE\", or \"WHERE ... .\" is expected after \"TABLE_KEY\".",
                 "\".\", \"TO\", \"FROM\", \"STEP\", \"WHERE\", or \"WHERE ... .\" is expected after \"TABLE_KEY\".",
                 "\"VAL =\" expected after \"ROUND(\".",
-                "\"VAL =\" expected after \"ROUND(\".",
-                "\"VAL =\" expected after \"ROUND(\".",
-                "\"VAL =\" expected after \"ROUND(\".",
-                "\"VAL =\" expected after \"ROUND(\".",
                 "\"DEC =\" or \"PREC =\" expected after \"LV_NUMBER\".",
                 "\"FROM\", \"WITH TABLE KEY component =\", or \"WITH TABLE KEY ... COMPONENTS\" expected after \"LT_STACK\".",
                 "\"FROM\", \"WITH TABLE KEY component =\", or \"WITH TABLE KEY ... COMPONENTS\" expected after \"LT_STACK\".",
@@ -43249,12 +43245,7 @@
                 "The statement \"0\" is invalid. Check the spelling.",
                 "The statement \"STRIP\" is invalid. Check the spelling.",
                 "The statement \"STRIP\" is invalid. Check the spelling.",
-                "The statement \"STRIP\" is invalid. Check the spelling.",
-                "The statement \"5\" is invalid. Check the spelling.",
-                "The statement \"5\" is invalid. Check the spelling.",
-                "The statement \"5\" is invalid. Check the spelling.",
-                "The statement \"5\" is invalid. Check the spelling.",
-                "The statement \"5\" is invalid. Check the spelling."
+                "The statement \"STRIP\" is invalid. Check the spelling."
             ],
             "The variable .* must be escaped using \"@\"\\.": [
                 "The variable \"AMOUNT\" must be escaped using \"@\".",
@@ -43807,11 +43798,6 @@
                 "The statement \"CONCATENATES\" is not expected. A correct similar statement is \"CONCATENATE\"."
             ],
             "Incomplete arithmetic expression.*": [
-                "Incomplete arithmetic expression: \")\" missing at end of statement.",
-                "Incomplete arithmetic expression: \")\" missing at end of statement.",
-                "Incomplete arithmetic expression: \")\" missing at end of statement.",
-                "Incomplete arithmetic expression: \")\" missing at end of statement.",
-                "Incomplete arithmetic expression: \")\" missing at end of statement.",
                 "Incomplete arithmetic expression: \")\" missing at end of statement.",
                 "Incomplete arithmetic expression: \")\" missing at end of statement.",
                 "Incomplete arithmetic expression: \")\" missing at end of statement.",
