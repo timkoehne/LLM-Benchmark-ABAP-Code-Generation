@@ -6,10 +6,6 @@ CLASS lhc_z_humaneval_021 DEFINITION
   CREATE PUBLIC.
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF ty_number,
-             value TYPE f,
-           END OF ty_number.
-    TYPES: tt_numbers TYPE STANDARD TABLE OF ty_number.
     TYPES: tt_result TYPE STANDARD TABLE OF f WITH NON-UNIQUE DEFAULT KEY.
     METHODS test_case_1 FOR TESTING.
     METHODS test_case_2 FOR TESTING.
@@ -26,12 +22,10 @@ ENDCLASS.
 CLASS lhc_z_humaneval_021 IMPLEMENTATION.
 
   METHOD test_case_1.
-    DATA: lt_numbers  TYPE tt_numbers,
-          lt_result   TYPE tt_result,
+    DATA: lt_result   TYPE tt_result,
           lt_expected TYPE STANDARD TABLE OF f.
 
-    lt_numbers = VALUE #( ( value = 2 ) ( value = '49.9' ) ).
-    lt_result = z_humaneval_021=>rescale_to_unit( numbers = lt_numbers ).
+    lt_result = z_humaneval_021=>rescale_to_unit( numbers = VALUE #( ( CONV #( 2 ) ) ( CONV #( '49.9' ) ) ) ).
     lt_expected = VALUE #( ( CONV f( 0 ) ) ( CONV f( 1 ) ) ).
 
     LOOP AT lt_result INTO DATA(result_entry).
@@ -44,12 +38,10 @@ CLASS lhc_z_humaneval_021 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD test_case_2.
-    DATA: lt_numbers  TYPE tt_numbers,
-          lt_result   TYPE tt_result,
+    DATA: lt_result   TYPE tt_result,
           lt_expected TYPE STANDARD TABLE OF f.
 
-    lt_numbers = VALUE #( ( value = 100 ) ( value = '49.9' ) ).
-    lt_result = z_humaneval_021=>rescale_to_unit( numbers = lt_numbers ).
+    lt_result = z_humaneval_021=>rescale_to_unit( numbers = VALUE #( ( CONV #( 100 ) ) ( CONV #( '49.9' ) ) ) ).
     lt_expected = VALUE #( ( CONV f( 1 ) ) ( CONV f( 0 ) ) ).
 
     LOOP AT lt_result INTO DATA(result_entry).
@@ -62,12 +54,10 @@ CLASS lhc_z_humaneval_021 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD test_case_3.
-    DATA: lt_numbers  TYPE tt_numbers,
-          lt_result   TYPE tt_result,
+    DATA: lt_result   TYPE tt_result,
           lt_expected TYPE STANDARD TABLE OF f.
 
-    lt_numbers = VALUE #( ( value = 1 ) ( value = 2 ) ( value = 3 ) ( value = 4 ) ( value = 5 ) ).
-    lt_result = z_humaneval_021=>rescale_to_unit( numbers = lt_numbers ).
+    lt_result = z_humaneval_021=>rescale_to_unit( numbers = VALUE #( ( CONV #( 1 ) ) ( CONV #( 2 ) ) ( CONV #( 3 ) ) ( CONV #( 4 ) ) ( CONV #( 5 ) ) ) ).
     lt_expected = VALUE #( ( CONV f( 0 ) ) ( CONV f( '0.25' ) ) ( CONV f( '0.5' ) ) ( CONV f( '0.75' ) ) ( CONV f( 1 ) ) ).
 
     LOOP AT lt_result INTO DATA(result_entry).
@@ -80,12 +70,10 @@ CLASS lhc_z_humaneval_021 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD test_case_4.
-    DATA: lt_numbers  TYPE tt_numbers,
-          lt_result   TYPE tt_result,
+    DATA: lt_result   TYPE tt_result,
           lt_expected TYPE STANDARD TABLE OF f.
 
-    lt_numbers = VALUE #( ( value = 2 ) ( value = 1 ) ( value = 5 ) ( value = 3 ) ( value = 4 ) ).
-    lt_result = z_humaneval_021=>rescale_to_unit( numbers = lt_numbers ).
+    lt_result = z_humaneval_021=>rescale_to_unit( numbers = VALUE #( ( CONV #( 2 ) ) ( CONV #( 1 ) ) ( CONV #( 5 ) ) ( CONV #( 3 ) ) ( CONV #( 4 ) ) ) ).
     lt_expected = VALUE #( ( CONV f( '0.25' ) ) ( CONV f( 0 ) ) ( CONV f( 1 ) ) ( CONV f( '0.5' ) ) ( CONV f( '0.75' ) ) ).
 
     LOOP AT lt_result INTO DATA(result_entry).
@@ -98,12 +86,10 @@ CLASS lhc_z_humaneval_021 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD test_case_5.
-    DATA: lt_numbers  TYPE tt_numbers,
-          lt_result   TYPE tt_result,
+    DATA: lt_result   TYPE tt_result,
           lt_expected TYPE STANDARD TABLE OF f.
 
-    lt_numbers = VALUE #( ( value = 12 ) ( value = 11 ) ( value = 15 ) ( value = 13 ) ( value = 14 ) ).
-    lt_result = z_humaneval_021=>rescale_to_unit( numbers = lt_numbers ).
+    lt_result = z_humaneval_021=>rescale_to_unit( numbers = VALUE #( ( CONV #( 12 ) ) ( CONV #( 11 ) ) ( CONV #( 15 ) ) ( CONV #( 13 ) ) ( CONV #( 14 ) ) ) ).
     lt_expected = VALUE #( ( CONV f( '0.25' ) ) ( CONV f( 0 ) ) ( CONV f( 1 ) ) ( CONV f( '0.5' ) ) ( CONV f( '0.75' ) ) ).
 
     LOOP AT lt_result INTO DATA(result_entry).

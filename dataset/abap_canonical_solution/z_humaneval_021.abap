@@ -4,10 +4,7 @@ CLASS z_humaneval_021 DEFINITION
   CREATE PUBLIC.
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF ty_number,
-             value TYPE f,
-           END OF ty_number.
-    TYPES: tt_numbers TYPE STANDARD TABLE OF ty_number.
+    TYPES tt_numbers TYPE STANDARD TABLE OF f WITH DEFAULT KEY.
     TYPES: tt_result TYPE STANDARD TABLE OF f WITH NON-UNIQUE DEFAULT KEY.
 
     CLASS-METHODS rescale_to_unit
@@ -28,13 +25,13 @@ CLASS z_humaneval_021 IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    min_number = REDUCE f( INIT min = numbers[ 1 ]-value
+    min_number = REDUCE f( INIT min = numbers[ 1 ]
                           FOR num IN numbers
-                          NEXT min = COND #( WHEN num-value < min THEN num-value ELSE min ) ).
+                          NEXT min = COND #( WHEN num < min THEN num ELSE min ) ).
 
-    max_number = REDUCE f( INIT max = numbers[ 1 ]-value
+    max_number = REDUCE f( INIT max = numbers[ 1 ]
                           FOR num IN numbers
-                          NEXT max = COND #( WHEN num-value > max THEN num-value ELSE max ) ).
+                          NEXT max = COND #( WHEN num > max THEN num ELSE max ) ).
 
     IF max_number = min_number.
       LOOP AT numbers INTO DATA(num_entry).
@@ -44,7 +41,7 @@ CLASS z_humaneval_021 IMPLEMENTATION.
     ENDIF.
 
     LOOP AT numbers INTO num_entry.
-      DATA(rescaled_value) = ( num_entry-value - min_number ) / ( max_number - min_number ).
+      DATA(rescaled_value) = ( num_entry - min_number ) / ( max_number - min_number ).
       APPEND rescaled_value TO result.
     ENDLOOP.
 

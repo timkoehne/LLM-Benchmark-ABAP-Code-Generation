@@ -7,11 +7,6 @@ CLASS lhc_z_humaneval_020 DEFINITION
 
   PUBLIC SECTION.
     " Local type definitions
-    TYPES: BEGIN OF ty_number,
-             value TYPE f,
-           END OF ty_number.
-
-    TYPES: tt_numbers TYPE STANDARD TABLE OF ty_number WITH EMPTY KEY.
     TYPES: tt_result  TYPE SORTED TABLE OF f WITH UNIQUE KEY table_line.
 
     METHODS:
@@ -25,18 +20,12 @@ ENDCLASS.
 CLASS lhc_z_humaneval_020 IMPLEMENTATION.
 
   METHOD test_closest_pair_case_1.
-    DATA: lt_numbers TYPE tt_numbers,
-          wa_number  TYPE ty_number,
-          result     TYPE tt_result,
-          expected   TYPE tt_result.
+    DATA: result   TYPE tt_result,
+          expected TYPE tt_result.
 
-    CLEAR: lt_numbers, result, expected.
+    CLEAR: result, expected.
 
-    wa_number-value = CONV f( '1.0' ). APPEND wa_number TO lt_numbers.
-    wa_number-value = CONV f( '2.0' ). APPEND wa_number TO lt_numbers.
-    wa_number-value = CONV f( '3.9' ). APPEND wa_number TO lt_numbers.
-
-    result = z_humaneval_020=>find_closest_elements( numbers = lt_numbers ).
+    result = z_humaneval_020=>find_closest_elements( numbers = VALUE #( ( CONV #( '1.0' ) ) ( CONV #( '2.0' ) ) ( CONV #( '3.9' ) ) ) ).
 
     APPEND CONV f( '1.0' ) TO expected.
     APPEND CONV f( '2.0' ) TO expected.
@@ -48,18 +37,12 @@ CLASS lhc_z_humaneval_020 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD test_closest_pair_case_2.
-    DATA: lt_numbers TYPE tt_numbers,
-          wa_number  TYPE ty_number,
-          result     TYPE tt_result,
-          expected   TYPE tt_result.
+    DATA: result   TYPE tt_result,
+          expected TYPE tt_result.
 
-    CLEAR: lt_numbers, result, expected.
+    CLEAR: result, expected.
 
-    wa_number-value = CONV f( '1.0' ). APPEND wa_number TO lt_numbers.
-    wa_number-value = CONV f( '5.0' ). APPEND wa_number TO lt_numbers.
-    wa_number-value = CONV f( '5.9' ). APPEND wa_number TO lt_numbers.
-
-    result = z_humaneval_020=>find_closest_elements( numbers = lt_numbers ).
+    result = z_humaneval_020=>find_closest_elements( numbers = VALUE #( ( CONV #( '1.0' ) ) ( CONV #( '5.0' ) ) ( CONV #( '5.9' ) ) ) ).
 
     APPEND CONV f( '5.0' ) TO expected.
     APPEND CONV f( '5.9' ) TO expected.
@@ -71,17 +54,12 @@ CLASS lhc_z_humaneval_020 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD test_closest_pair_case_3.
-    DATA: lt_numbers TYPE tt_numbers,
-          wa_number  TYPE ty_number,
-          result     TYPE tt_result,
-          expected   TYPE tt_result.
+    DATA: result   TYPE tt_result,
+          expected TYPE tt_result.
 
-    CLEAR: lt_numbers, result, expected.
+    CLEAR: result, expected.
 
-    wa_number-value = CONV f( '2.0' ). APPEND wa_number TO lt_numbers.
-    wa_number-value = CONV f( '2.2' ). APPEND wa_number TO lt_numbers.
-
-    result = z_humaneval_020=>find_closest_elements( numbers = lt_numbers ).
+    result = z_humaneval_020=>find_closest_elements( numbers = VALUE #( ( CONV #( '2.0' ) ) ( CONV #( '2.2' ) ) ) ).
 
     APPEND CONV f( '2.0' ) TO expected.
     APPEND CONV f( '2.2' ) TO expected.

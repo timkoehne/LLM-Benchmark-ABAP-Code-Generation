@@ -10,7 +10,10 @@ sent back to the model, which gets up to five attempts to fix it.
 > prompts that contradicted their unit tests (`erp_000`, `erp_006`, `erp_008`,
 > `erp_012`, `erp_013`), wrong names, typos and date formats in the examples,
 > the missing `ZFS_DATA` table definition (`erp_005`), and two unit tests that
-> did not check the result properly (`34`, `35`). It also fixes two pipeline
+> did not check the result properly (`34`, `35`). Ten unit tests passed a table
+> of one-field structures where the prompt describes a plain list (`0`, `4`,
+> `20`, `21`, `22`, `32`, `81`, `104`, `108`, `133`); they now pass the values
+> directly, so any plain table type works. It also fixes two pipeline
 > bugs: the unit test call was rewritten with a greedy regex, which made 11
 > tasks unsolvable, and syntax-check warnings (e.g. "POSIX is deprecated")
 > counted as failures. The results in `data/` and `plots/`

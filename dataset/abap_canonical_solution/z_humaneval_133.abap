@@ -4,10 +4,7 @@ CLASS z_humaneval_133 DEFINITION
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF float_type,
-             value TYPE f,
-           END OF float_type,
-           float_table TYPE TABLE OF float_type.
+    TYPES float_table TYPE STANDARD TABLE OF f WITH DEFAULT KEY.
 
     CLASS-METHODS: sum_squares
       IMPORTING lst           TYPE float_table
@@ -24,7 +21,7 @@ CLASS z_humaneval_133 IMPLEMENTATION.
           ceiling_val TYPE i.
 
     LOOP AT lst INTO DATA(element).
-      ceiling_val = ceil( element-value ).
+      ceiling_val = ceil( element ).
       squared = squared + ( ceiling_val * ceiling_val ).
     ENDLOOP.
 

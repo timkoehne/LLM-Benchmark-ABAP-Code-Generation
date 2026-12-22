@@ -4,14 +4,9 @@ CLASS z_humaneval_022 DEFINITION
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF ty_any_value,
-             value TYPE string,
-           END OF ty_any_value.
-    TYPES: tt_any_values TYPE TABLE OF ty_any_value.
-
     CLASS-METHODS: filter_integers
       IMPORTING
-        values        TYPE tt_any_values
+        values        TYPE string_table
       RETURNING
         VALUE(result) TYPE int4_table.
 
@@ -24,8 +19,8 @@ CLASS z_humaneval_022 IMPLEMENTATION.
 
     LOOP AT values INTO DATA(wa_value).
       TRY.
-          lv_int = wa_value-value.
-          IF wa_value-value CO '0123456789-+'.
+          lv_int = wa_value.
+          IF wa_value CO '0123456789-+'.
             result = VALUE #( BASE result ( lv_int ) ).
           ENDIF.
         CATCH cx_sy_conversion_no_number.

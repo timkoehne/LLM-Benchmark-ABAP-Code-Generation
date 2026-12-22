@@ -4,10 +4,7 @@ CLASS z_humaneval_020 DEFINITION
   CREATE PUBLIC.
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF ty_number,
-             value TYPE f,
-           END OF ty_number.
-    TYPES: tt_numbers TYPE STANDARD TABLE OF ty_number.
+    TYPES tt_numbers TYPE STANDARD TABLE OF f WITH DEFAULT KEY.
     TYPES: tt_result TYPE SORTED TABLE OF f WITH UNIQUE KEY table_line.
 
     CLASS-METHODS: find_closest_elements
@@ -26,8 +23,8 @@ CLASS z_humaneval_020 IMPLEMENTATION.
           lv_distance     TYPE f,
           lv_first        TYPE f,
           lv_second       TYPE f,
-          wa_i            TYPE ty_number,
-          wa_j            TYPE ty_number,
+          wa_i            TYPE f,
+          wa_j            TYPE f,
           lv_idx          TYPE i,
           lv_lines        TYPE i.
 
@@ -40,11 +37,11 @@ CLASS z_humaneval_020 IMPLEMENTATION.
     LOOP AT numbers INTO wa_i.
       lv_idx = sy-tabix.
       LOOP AT numbers INTO wa_j FROM ( lv_idx + 1 ) TO lv_lines.
-        lv_distance = abs( wa_i-value - wa_j-value ).
+        lv_distance = abs( wa_i - wa_j ).
         IF lv_distance < lv_min_distance.
           lv_min_distance = lv_distance.
-          lv_first = wa_i-value.
-          lv_second = wa_j-value.
+          lv_first = wa_i.
+          lv_second = wa_j.
         ENDIF.
       ENDLOOP.
     ENDLOOP.

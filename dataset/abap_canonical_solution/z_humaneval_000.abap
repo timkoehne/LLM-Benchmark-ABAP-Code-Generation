@@ -4,10 +4,7 @@ CLASS z_humaneval_000 DEFINITION
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF ty_float_table,
-             value TYPE f,
-           END OF ty_float_table.
-    TYPES: tt_float_table TYPE TABLE OF ty_float_table.
+    TYPES tt_float_table TYPE STANDARD TABLE OF f WITH DEFAULT KEY.
 
     CLASS-METHODS: has_close_elements
       IMPORTING
@@ -29,11 +26,11 @@ CLASS z_humaneval_000 IMPLEMENTATION.
 
     LOOP AT numbers INTO DATA(wa_elem) FROM 1.
       idx = sy-tabix.
-      elem = wa_elem-value.
+      elem = wa_elem.
 
       LOOP AT numbers INTO DATA(wa_elem2) FROM 1.
         idx2 = sy-tabix.
-        elem2 = wa_elem2-value.
+        elem2 = wa_elem2.
 
         IF idx <> idx2.
           distance = abs( elem - elem2 ).

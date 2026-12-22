@@ -4,16 +4,11 @@ CLASS z_humaneval_104 DEFINITION
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF ty_int_table,
-             value TYPE i,
-           END OF ty_int_table,
-           tt_int_table TYPE STANDARD TABLE OF ty_int_table WITH NON-UNIQUE DEFAULT KEY.
-
     CLASS-METHODS: unique_digits
       IMPORTING
-        VALUE(x)      TYPE tt_int_table
+        VALUE(x)      TYPE int4_table
       RETURNING
-        VALUE(result) TYPE tt_int_table.
+        VALUE(result) TYPE int4_table.
 
   PRIVATE SECTION.
 
@@ -27,11 +22,10 @@ CLASS z_humaneval_104 IMPLEMENTATION.
           lv_digit_int TYPE i,
           lv_has_even  TYPE abap_bool,
           lv_offset    TYPE i,
-          wa_result    TYPE ty_int_table,
-          wa_x         TYPE ty_int_table.
+          wa_x         TYPE i.
 
     LOOP AT x INTO wa_x.
-      lv_num_str = |{ wa_x-value }|.
+      lv_num_str = |{ wa_x }|.
       lv_has_even = abap_false.
 
       DO strlen( lv_num_str ) TIMES.
@@ -45,12 +39,11 @@ CLASS z_humaneval_104 IMPLEMENTATION.
       ENDDO.
 
       IF lv_has_even = abap_false.
-        wa_result-value = wa_x-value.
-        APPEND wa_result TO result.
+        APPEND wa_x TO result.
       ENDIF.
     ENDLOOP.
 
-    SORT result BY value ASCENDING.
+    SORT result BY table_line ASCENDING.
 
   ENDMETHOD.
 

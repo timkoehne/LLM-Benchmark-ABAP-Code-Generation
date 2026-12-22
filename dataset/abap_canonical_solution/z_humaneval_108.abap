@@ -4,14 +4,9 @@ CLASS z_humaneval_108 DEFINITION
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF ty_int_table,
-             value TYPE i,
-           END OF ty_int_table.
-    TYPES: tt_int_table TYPE TABLE OF ty_int_table.
-
     CLASS-METHODS: count_nums
       IMPORTING
-        VALUE(arr)    TYPE tt_int_table
+        VALUE(arr)    TYPE int4_table
       RETURNING
         VALUE(result) TYPE i.
 
@@ -31,7 +26,7 @@ CLASS z_humaneval_108 IMPLEMENTATION.
           lv_sum   TYPE i.
 
     LOOP AT arr INTO DATA(wa_arr).
-      lv_sum = digits_sum( wa_arr-value ).
+      lv_sum = digits_sum( wa_arr ).
       IF lv_sum > 0.
         lv_count = lv_count + 1.
       ENDIF.

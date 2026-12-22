@@ -4,10 +4,7 @@ CLASS z_humaneval_004 DEFINITION
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF float_table_type,
-             value TYPE f,
-           END OF float_table_type,
-           float_table TYPE TABLE OF float_table_type.
+    TYPES float_table TYPE STANDARD TABLE OF f WITH DEFAULT KEY.
 
     CLASS-METHODS: mean_absolute_deviation
       IMPORTING
@@ -26,7 +23,7 @@ CLASS z_humaneval_004 IMPLEMENTATION.
           abs_diff_sum TYPE f.
 
     LOOP AT numbers INTO DATA(number).
-      sum_val = sum_val + number-value.
+      sum_val = sum_val + number.
       count = count + 1.
     ENDLOOP.
 
@@ -34,7 +31,7 @@ CLASS z_humaneval_004 IMPLEMENTATION.
       mean_val = sum_val / count.
 
       LOOP AT numbers INTO number.
-        abs_diff_sum = abs_diff_sum + abs( number-value - mean_val ).
+        abs_diff_sum = abs_diff_sum + abs( number - mean_val ).
       ENDLOOP.
 
       result = abs_diff_sum / count.

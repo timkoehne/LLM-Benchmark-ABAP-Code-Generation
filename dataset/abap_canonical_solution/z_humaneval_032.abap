@@ -4,10 +4,7 @@ FINAL
 CREATE PUBLIC.
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF ty_float_table,
-             value TYPE f,
-           END OF ty_float_table.
-    TYPES: tt_float_table TYPE TABLE OF ty_float_table.
+    TYPES tt_float_table TYPE STANDARD TABLE OF f WITH DEFAULT KEY.
 
     CLASS-METHODS: find_zero
       IMPORTING
@@ -37,7 +34,7 @@ CLASS z_humaneval_032 IMPLEMENTATION.
 
     LOOP AT xs INTO DATA(coeff).
       power = x ** i.
-      sum = sum + coeff-value * power.
+      sum = sum + coeff * power.
       i = i + 1.
     ENDLOOP.
 

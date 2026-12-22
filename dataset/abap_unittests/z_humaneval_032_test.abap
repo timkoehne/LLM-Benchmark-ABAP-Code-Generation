@@ -1,10 +1,7 @@
 CLASS ltcl_test_z_humaneval_032 DEFINITION FOR TESTING DURATION SHORT RISK LEVEL HARMLESS.
 
   PRIVATE SECTION.
-    TYPES: BEGIN OF ty_float_table,
-             value TYPE f,
-           END OF ty_float_table.
-    TYPES: tt_float_table TYPE TABLE OF ty_float_table.
+    TYPES tt_float_table TYPE STANDARD TABLE OF f WITH DEFAULT KEY.
 
     DATA: coeffs TYPE tt_float_table.
 
@@ -44,7 +41,7 @@ CLASS ltcl_test_z_humaneval_032 IMPLEMENTATION.
 
     LOOP AT xs INTO DATA(coeff).
       power = x ** i.
-      sum = sum + coeff-value * power.
+      sum = sum + coeff * power.
       i = i + 1.
     ENDLOOP.
 
@@ -52,71 +49,81 @@ CLASS ltcl_test_z_humaneval_032 IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD test_case_1.
-    coeffs = VALUE #( ( value = 1 ) ( value = 2 ) ).
-    DATA(solution) = z_humaneval_032=>find_zero( coeffs ).
+    coeffs = VALUE #( ( CONV f( 1 ) ) ( CONV f( 2 ) ) ).
+    DATA solution TYPE f.
+    solution = z_humaneval_032=>find_zero( VALUE #( FOR coeff IN coeffs ( CONV #( coeff ) ) ) ).
     DATA(poly_result) = poly( xs = coeffs x = solution ).
     cl_abap_unit_assert=>assert_true( act = COND #( WHEN abs( poly_result ) < + '1E-4' THEN abap_true ELSE abap_false ) ).
   ENDMETHOD.
 
   METHOD test_case_2.
-    coeffs = VALUE #( ( value = -6 ) ( value = 11 ) ( value = -6 ) ( value = 1 ) ).
-    DATA(solution) = z_humaneval_032=>find_zero( coeffs ).
+    coeffs = VALUE #( ( CONV f( -6 ) ) ( CONV f( 11 ) ) ( CONV f( -6 ) ) ( CONV f( 1 ) ) ).
+    DATA solution TYPE f.
+    solution = z_humaneval_032=>find_zero( VALUE #( FOR coeff IN coeffs ( CONV #( coeff ) ) ) ).
     DATA(poly_result) = poly( xs = coeffs x = solution ).
     cl_abap_unit_assert=>assert_true( act = COND #( WHEN abs( poly_result ) < + '1E-4' THEN abap_true ELSE abap_false ) ).
   ENDMETHOD.
 
   METHOD test_case_3.
-    coeffs = VALUE #( ( value = 3 ) ( value = -2 ) ).
-    DATA(solution) = z_humaneval_032=>find_zero( coeffs ).
+    coeffs = VALUE #( ( CONV f( 3 ) ) ( CONV f( -2 ) ) ).
+    DATA solution TYPE f.
+    solution = z_humaneval_032=>find_zero( VALUE #( FOR coeff IN coeffs ( CONV #( coeff ) ) ) ).
     DATA(poly_result) = poly( xs = coeffs x = solution ).
     cl_abap_unit_assert=>assert_true( act = COND #( WHEN abs( poly_result ) < + '1E-4' THEN abap_true ELSE abap_false ) ).
   ENDMETHOD.
 
   METHOD test_case_4.
-    coeffs = VALUE #( ( value = -8 ) ( value = 5 ) ( value = 1 ) ( value = -2 ) ).
-    DATA(solution) = z_humaneval_032=>find_zero( coeffs ).
+    coeffs = VALUE #( ( CONV f( -8 ) ) ( CONV f( 5 ) ) ( CONV f( 1 ) ) ( CONV f( -2 ) ) ).
+    DATA solution TYPE f.
+    solution = z_humaneval_032=>find_zero( VALUE #( FOR coeff IN coeffs ( CONV #( coeff ) ) ) ).
     DATA(poly_result) = poly( xs = coeffs x = solution ).
     cl_abap_unit_assert=>assert_true( act = COND #( WHEN abs( poly_result ) < + '1E-4' THEN abap_true ELSE abap_false ) ).
   ENDMETHOD.
 
   METHOD test_case_5.
-    coeffs = VALUE #( ( value = 7 ) ( value = -3 ) ( value = 4 ) ( value = -1 ) ).
-    DATA(solution) = z_humaneval_032=>find_zero( coeffs ).
+    coeffs = VALUE #( ( CONV f( 7 ) ) ( CONV f( -3 ) ) ( CONV f( 4 ) ) ( CONV f( -1 ) ) ).
+    DATA solution TYPE f.
+    solution = z_humaneval_032=>find_zero( VALUE #( FOR coeff IN coeffs ( CONV #( coeff ) ) ) ).
     DATA(poly_result) = poly( xs = coeffs x = solution ).
     cl_abap_unit_assert=>assert_true( act = COND #( WHEN abs( poly_result ) < + '1E-4' THEN abap_true ELSE abap_false ) ).
   ENDMETHOD.
 
   METHOD test_case_6.
-    coeffs = VALUE #( ( value = -5 ) ( value = 9 ) ( value = -7 ) ( value = 2 ) ( value = 1 ) ( value = -4 ) ).
-    DATA(solution) = z_humaneval_032=>find_zero( coeffs ).
+    coeffs = VALUE #( ( CONV f( -5 ) ) ( CONV f( 9 ) ) ( CONV f( -7 ) ) ( CONV f( 2 ) ) ( CONV f( 1 ) ) ( CONV f( -4 ) ) ).
+    DATA solution TYPE f.
+    solution = z_humaneval_032=>find_zero( VALUE #( FOR coeff IN coeffs ( CONV #( coeff ) ) ) ).
     DATA(poly_result) = poly( xs = coeffs x = solution ).
     cl_abap_unit_assert=>assert_true( act = COND #( WHEN abs( poly_result ) < + '1E-4' THEN abap_true ELSE abap_false ) ).
   ENDMETHOD.
 
   METHOD test_case_7.
-    coeffs = VALUE #( ( value = 4 ) ( value = -8 ) ( value = 6 ) ( value = -2 ) ).
-    DATA(solution) = z_humaneval_032=>find_zero( coeffs ).
+    coeffs = VALUE #( ( CONV f( 4 ) ) ( CONV f( -8 ) ) ( CONV f( 6 ) ) ( CONV f( -2 ) ) ).
+    DATA solution TYPE f.
+    solution = z_humaneval_032=>find_zero( VALUE #( FOR coeff IN coeffs ( CONV #( coeff ) ) ) ).
     DATA(poly_result) = poly( xs = coeffs x = solution ).
     cl_abap_unit_assert=>assert_true( act = COND #( WHEN abs( poly_result ) < + '1E-4' THEN abap_true ELSE abap_false ) ).
   ENDMETHOD.
 
   METHOD test_case_8.
-    coeffs = VALUE #( ( value = -10 ) ( value = 3 ) ( value = 8 ) ( value = -1 ) ( value = 2 ) ( value = -6 ) ).
-    DATA(solution) = z_humaneval_032=>find_zero( coeffs ).
+    coeffs = VALUE #( ( CONV f( -10 ) ) ( CONV f( 3 ) ) ( CONV f( 8 ) ) ( CONV f( -1 ) ) ( CONV f( 2 ) ) ( CONV f( -6 ) ) ).
+    DATA solution TYPE f.
+    solution = z_humaneval_032=>find_zero( VALUE #( FOR coeff IN coeffs ( CONV #( coeff ) ) ) ).
     DATA(poly_result) = poly( xs = coeffs x = solution ).
     cl_abap_unit_assert=>assert_true( act = COND #( WHEN abs( poly_result ) < + '1E-4' THEN abap_true ELSE abap_false ) ).
   ENDMETHOD.
 
   METHOD test_case_9.
-    coeffs = VALUE #( ( value = 2 ) ( value = -5 ) ( value = 3 ) ( value = -1 ) ).
-    DATA(solution) = z_humaneval_032=>find_zero( coeffs ).
+    coeffs = VALUE #( ( CONV f( 2 ) ) ( CONV f( -5 ) ) ( CONV f( 3 ) ) ( CONV f( -1 ) ) ).
+    DATA solution TYPE f.
+    solution = z_humaneval_032=>find_zero( VALUE #( FOR coeff IN coeffs ( CONV #( coeff ) ) ) ).
     DATA(poly_result) = poly( xs = coeffs x = solution ).
     cl_abap_unit_assert=>assert_true( act = COND #( WHEN abs( poly_result ) < + '1E-4' THEN abap_true ELSE abap_false ) ).
   ENDMETHOD.
 
   METHOD test_case_10.
-    coeffs = VALUE #( ( value = -1 ) ( value = 7 ) ( value = -4 ) ( value = 9 ) ( value = -2 ) ( value = 1 ) ).
-    DATA(solution) = z_humaneval_032=>find_zero( coeffs ).
+    coeffs = VALUE #( ( CONV f( -1 ) ) ( CONV f( 7 ) ) ( CONV f( -4 ) ) ( CONV f( 9 ) ) ( CONV f( -2 ) ) ( CONV f( 1 ) ) ).
+    DATA solution TYPE f.
+    solution = z_humaneval_032=>find_zero( VALUE #( FOR coeff IN coeffs ( CONV #( coeff ) ) ) ).
     DATA(poly_result) = poly( xs = coeffs x = solution ).
     cl_abap_unit_assert=>assert_true( act = COND #( WHEN abs( poly_result ) < + '1E-4' THEN abap_true ELSE abap_false ) ).
   ENDMETHOD.
