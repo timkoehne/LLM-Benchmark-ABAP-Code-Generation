@@ -13,19 +13,19 @@ define table zfnet_data {
 
 Example:
 Input:
-DATA(fs_data) = VALUE zfs_data( 
+INSERT zfs_data FROM TABLE @( VALUE #( 
   ( step_id = 'A1' description = 'Turning'     duration = 2 )
   ( step_id = 'A2' description = 'Assembling'  duration = 3 )
   ( step_id = 'A3' description = 'Milling'     duration = 1 )
   ( step_id = 'A4' description = 'Painting'    duration = 3 )
   ( step_id = 'A5' description = 'Cleaning'    duration = 1 )
-  ( step_id = 'A6' description = 'Packaging'   duration = 1 ) ).
-DATA(fnet_data) = VALUE zfnet_data( 
+  ( step_id = 'A6' description = 'Packaging'   duration = 1 ) ) ).
+INSERT zfnet_data FROM TABLE @( VALUE #( 
   ( from_step = 'A1' to_step = 'A4' )
   ( from_step = 'A2' to_step = 'A4' )
   ( from_step = 'A3' to_step = 'A5' )
   ( from_step = 'A4' to_step = 'A6' )
-  ( from_step = 'A5' to_step = 'A6' ) ).
+  ( from_step = 'A5' to_step = 'A6' ) ) ).
 Output: 
 The method should return the total duration of the production process (longest path):
 " Expected output: 7

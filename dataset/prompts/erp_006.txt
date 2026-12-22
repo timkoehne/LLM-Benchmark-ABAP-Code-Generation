@@ -25,7 +25,7 @@ define table ztransaction {
 Input: 
 mat_id type abap.char(20) 
 Output:
-current_amount type abap.int4
+the new PLO as a row of type ztransaction (initial if none was created)
 
 Example Input:
 zstock = [ ("X", 3) ]

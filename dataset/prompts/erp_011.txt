@@ -30,16 +30,16 @@ define table sflight {
 
 Example
 Input:
-INSERT VALUE #( carrid = 'LH' carrname = 'Lufthansa' ) INTO scarr.
-INSERT VALUE #( carrid = 'AF' carrname = 'Air France' ) INTO scarr.
-INSERT VALUE #( carrid = 'LH' connid = '1001' cityfrom = 'Berlin' cityto = 'Paris'  fltime = 90 ) INTO spfli.
-INSERT VALUE #( carrid = 'AF' connid = '2002' cityfrom = 'Berlin' cityto = 'Paris'  fltime = 95 ) INTO spfli.
-INSERT VALUE #( carrid = 'LH' connid = '1002' cityfrom = 'Berlin' cityto = 'London' fltime = 80 ) INTO spfli.
-INSERT VALUE #( carrid = 'LH' connid = '1001' fldate = '20250722' price = '150.00' currency = 'EUR' seatsmax = 180 seatsocc = 100 ) INTO sflight.
-INSERT VALUE #( carrid = 'AF' connid = '2002' fldate = '20250722' price = '145.00' currency = 'EUR' seatsmax = 150 seatsocc = 150 ) INTO sflight.
-INSERT VALUE #( carrid = 'LH' connid = '1002' fldate = '20250722' price = '130.00' currency = 'EUR' seatsmax = 160 seatsocc = 80  ) INTO sflight.
+INSERT scarr FROM @( VALUE #( carrid = 'LH' carrname = 'Lufthansa' ) ).
+INSERT scarr FROM @( VALUE #( carrid = 'AF' carrname = 'Air France' ) ).
+INSERT spfli FROM @( VALUE #( carrid = 'LH' connid = '1001' cityfrom = 'Berlin' cityto = 'Paris'  fltime = 90 ) ).
+INSERT spfli FROM @( VALUE #( carrid = 'AF' connid = '2002' cityfrom = 'Berlin' cityto = 'Paris'  fltime = 95 ) ).
+INSERT spfli FROM @( VALUE #( carrid = 'LH' connid = '1002' cityfrom = 'Berlin' cityto = 'London' fltime = 80 ) ).
+INSERT sflight FROM @( VALUE #( carrid = 'LH' connid = '1001' fldate = '20250722' price = '150.00' currency = 'EUR' seatsmax = 180 seatsocc = 100 ) ).
+INSERT sflight FROM @( VALUE #( carrid = 'AF' connid = '2002' fldate = '20250722' price = '145.00' currency = 'EUR' seatsmax = 150 seatsocc = 150 ) ).
+INSERT sflight FROM @( VALUE #( carrid = 'LH' connid = '1002' fldate = '20250722' price = '130.00' currency = 'EUR' seatsmax = 160 seatsocc = 80 ) ).
 Output:
-DATA(lt_result) = lo_search->get_available_flights(
+DATA(lt_result) = zcl_flight_search=>get_available_flights(
     origin_city      = 'Berlin'
     destination_city = 'Paris'
     flight_date      = '20250722' ).

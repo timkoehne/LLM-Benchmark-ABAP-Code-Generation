@@ -15,12 +15,10 @@ define table zorg_structure {
 
 Example:
 Input:
-DATA(zorg_entries) = VALUE zorg_structure ( 
+INSERT zorg_structure FROM TABLE @( VALUE #( 
   ( employee_id = 'A' supervisor_id = 'B' )
   ( employee_id = 'B' supervisor_id = 'C' )
-  ( employee_id = 'C' supervisor_id = 'D' )
-)
-INSERT zorg_structure FROM TABLE @zorg_entries.
+  ( employee_id = 'C' supervisor_id = 'D' ) ) ).
 Output:
 DATA(result) = zcl_hierarchy_utils=>is_valid_hierarchy( ).
 " result = abap_true.

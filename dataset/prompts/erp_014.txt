@@ -15,12 +15,12 @@ define table sbook {
 
 Example:
 Input:
-INSERT VALUE #( carrid = 'LH' connid = '1001' fldate = '20250722' bookid = 'B001' customid = 'C001' ) INTO sbook.
-INSERT VALUE #( carrid = 'LH' connid = '1001' fldate = '20250722' bookid = 'B002' customid = 'C002' ) INTO sbook.
-INSERT VALUE #( carrid = 'LH' connid = '1002' fldate = '20250722' bookid = 'B003' customid = 'C003' ) INTO sbook.
-INSERT VALUE #( carrid = 'AF' connid = '2001' fldate = '20250722' bookid = 'B004' customid = 'C004' ) INTO sbook.
+INSERT sbook FROM @( VALUE #( carrid = 'LH' connid = '1001' fldate = '20250722' bookid = '00000001' customid = '00000001' ) ).
+INSERT sbook FROM @( VALUE #( carrid = 'LH' connid = '1001' fldate = '20250722' bookid = '00000002' customid = '00000002' ) ).
+INSERT sbook FROM @( VALUE #( carrid = 'LH' connid = '1002' fldate = '20250722' bookid = '00000003' customid = '00000003' ) ).
+INSERT sbook FROM @( VALUE #( carrid = 'AF' connid = '2001' fldate = '20250722' bookid = '00000004' customid = '00000004' ) ).
 Output:
-DATA(lv_count) = lcl_booking_counter=>count_bookings_for_flight(
+DATA(lv_count) = zcl_booking_counter=>count_bookings_for_flight(
     iv_carrid = 'LH'
     iv_connid = '1001'
     iv_fldate = '20250722' ).

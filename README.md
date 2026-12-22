@@ -8,7 +8,7 @@ sent back to the model, which gets up to five attempts to fix it.
 > **Branch `fix-erp-prompts`:** this branch corrects errors in the tasks:
 > field types of the SAP flight tables in the prompts (`erp_011`–`erp_015`),
 > prompts that contradicted their unit tests (`erp_000`, `erp_006`, `erp_008`,
-> `erp_012`, `erp_013`), wrong names, typos and date formats in the examples,
+> `erp_012`, `erp_013`), wrong names, typos, date formats and invalid ABAP in the examples,
 > the missing `ZFS_DATA` table definition (`erp_005`), and two unit tests that
 > did not check the result properly (`34`, `35`). Ten unit tests passed a table
 > of one-field structures where the prompt describes a plain list (`0`, `4`,

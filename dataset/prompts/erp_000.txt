@@ -13,11 +13,11 @@ If there is no clear CEO (e.g. no employees, several employees without a supervi
 
 Example:
 " --- Inserting test data
-INSERT zemp_master FROM TABLE VALUE #(
+INSERT zemp_master FROM TABLE @( VALUE #(
   ( employee_id = 'A' name = 'Alice' )
-  ( employee_id = 'B' name = 'Bob'   ) ).
-INSERT zorg_structure FROM TABLE VALUE #(
-  ( employee_id = 'B' supervisor_id = 'A' ) ).
+  ( employee_id = 'B' name = 'Bob'   ) ) ).
+INSERT zorg_structure FROM TABLE @( VALUE #(
+  ( employee_id = 'B' supervisor_id = 'A' ) ) ).
 " --- CEO lookup 
 DATA(lv_ceo_name) = zcl_find_ceo=>find_ceo_name( ).
 WRITE: / 'CEO:', lv_ceo_name.   " → Alice

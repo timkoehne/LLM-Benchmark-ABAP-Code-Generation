@@ -15,11 +15,11 @@ define table sflight {
 
 Example:
 Input:
-INSERT VALUE #( carrid = 'LH' connid = '1001' fldate = '20250722' price = '150.00' currency = 'EUR' seatsmax = 180 seatsocc = 90 ) INTO sflight.
-INSERT VALUE #( carrid = 'LH' connid = '1002' fldate = '20250723' price = '140.00' currency = 'EUR' seatsmax = 160 seatsocc = 80 ) INTO sflight.
-INSERT VALUE #( carrid = 'AF' connid = '2001' fldate = '20250722' price = '170.00' currency = 'EUR' seatsmax = 150 seatsocc = 150 ) INTO sflight. 
+INSERT sflight FROM @( VALUE #( carrid = 'LH' connid = '1001' fldate = '20250722' price = '150.00' currency = 'EUR' seatsmax = 180 seatsocc = 90 ) ).
+INSERT sflight FROM @( VALUE #( carrid = 'LH' connid = '1002' fldate = '20250723' price = '140.00' currency = 'EUR' seatsmax = 160 seatsocc = 80 ) ).
+INSERT sflight FROM @( VALUE #( carrid = 'AF' connid = '2001' fldate = '20250722' price = '170.00' currency = 'EUR' seatsmax = 150 seatsocc = 150 ) ). 
 Output:
-DATA(lt_flights) = lcl_flight_helper=>get_flights_for_airline( iv_carrid = 'LH' ).
+DATA(lt_flights) = zcl_flight_helper=>get_flights_for_airline( iv_carrid = 'LH' ).
 " lt_flights:
 " 1001  20250722
 " 1002  20250723

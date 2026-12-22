@@ -19,12 +19,12 @@ define table sflight {
 
 Example: 
 Input:
-INSERT VALUE #( carrid = 'LH' connid = '1001' cityfrom = 'Frankfurt' cityto = 'New York' fltime = 480 ) INTO spfli.
-INSERT VALUE #( carrid = 'LH' connid = '1002' cityfrom = 'Berlin' cityto = 'Paris' fltime = 90 ) INTO spfli.
-INSERT VALUE #( carrid = 'AF' connid = '2001' cityfrom = 'Paris' cityto = 'Tokyo' fltime = 720 ) INTO spfli.
-INSERT VALUE #( carrid = 'LH' connid = '1001' fldate = '20250722' price = '650.00' seatsocc = 280 ) INTO sflight.
-INSERT VALUE #( carrid = 'LH' connid = '1002' fldate = '20250722' price = '120.00' seatsocc = 85 ) INTO sflight.
-INSERT VALUE #( carrid = 'AF' connid = '2001' fldate = '20250722' price = '850.00' seatsocc = 220 ) INTO sflight.
+INSERT spfli FROM @( VALUE #( carrid = 'LH' connid = '1001' cityfrom = 'Frankfurt' cityto = 'New York' fltime = 480 ) ).
+INSERT spfli FROM @( VALUE #( carrid = 'LH' connid = '1002' cityfrom = 'Berlin' cityto = 'Paris' fltime = 90 ) ).
+INSERT spfli FROM @( VALUE #( carrid = 'AF' connid = '2001' cityfrom = 'Paris' cityto = 'Tokyo' fltime = 720 ) ).
+INSERT sflight FROM @( VALUE #( carrid = 'LH' connid = '1001' fldate = '20250722' price = '650.00' seatsocc = 280 ) ).
+INSERT sflight FROM @( VALUE #( carrid = 'LH' connid = '1002' fldate = '20250722' price = '120.00' seatsocc = 85 ) ).
+INSERT sflight FROM @( VALUE #( carrid = 'AF' connid = '2001' fldate = '20250722' price = '850.00' seatsocc = 220 ) ).
 Output:
 DATA(lt_route_revenue) = zcl_route_analysis=>get_route_profitability( ).
 " lt_route_revenue:

@@ -18,7 +18,7 @@ Example:
 Input:
 order_date = '20241222'
 mat_id = 'MAT1'
-zmaterial = VALUE #( ( mat_id = 'MAT1' lead_time_days = 3 ) )
-zholidays  = VALUE #( '20241224'  '20241225' )
+INSERT zmaterial FROM @( VALUE #( mat_id = 'MAT1' lead_time_days = 3 ) ).
+INSERT zholiday FROM TABLE @( VALUE #( ( holiday_date = '20241224' ) ( holiday_date = '20241225' ) ) ).
 Output:
 delivery_date = '20241227'

@@ -10,9 +10,9 @@ define table zcustomer {
 
 Example:
 Input:
-INSERT VALUE #( customer_id = '0000000001' name = 'John Smith' ) INTO zcustomer.
-INSERT VALUE #( customer_id = '0000000002' name = 'Alice Johnson' ) INTO zcustomer.
-INSERT VALUE #( customer_id = '0000000003' name = 'Robert Martin' ) INTO zcustomer.
+INSERT zcustomer FROM @( VALUE #( customer_id = '0000000001' name = 'John Smith' ) ).
+INSERT zcustomer FROM @( VALUE #( customer_id = '0000000002' name = 'Alice Johnson' ) ).
+INSERT zcustomer FROM @( VALUE #( customer_id = '0000000003' name = 'Robert Martin' ) ).
 Output:
 DATA(results) = zcl_customer_search=>find_by_pattern( iv_pattern = 'John' ).
 LOOP AT results INTO DATA(row).
