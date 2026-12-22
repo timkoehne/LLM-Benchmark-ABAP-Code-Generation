@@ -21,7 +21,7 @@ CLASS ltcl_test_humaneval_121 IMPLEMENTATION.
 
     lt_input = VALUE #( ( 5 ) ( 8 ) ( 7 ) ( 1 ) ).
 
-    lv_result = z_humaneval_121=>solution( lt_input ).
+    lv_result = z_humaneval_121=>solution( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -35,7 +35,7 @@ CLASS ltcl_test_humaneval_121 IMPLEMENTATION.
 
     lt_input = VALUE #( ( 3 ) ( 3 ) ( 3 ) ( 3 ) ( 3 ) ).
 
-    lv_result = z_humaneval_121=>solution( lt_input ).
+    lv_result = z_humaneval_121=>solution( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -49,7 +49,7 @@ CLASS ltcl_test_humaneval_121 IMPLEMENTATION.
 
     lt_input = VALUE #( ( 30 ) ( 13 ) ( 24 ) ( 321 ) ).
 
-    lv_result = z_humaneval_121=>solution( lt_input ).
+    lv_result = z_humaneval_121=>solution( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -63,7 +63,7 @@ CLASS ltcl_test_humaneval_121 IMPLEMENTATION.
 
     lt_input = VALUE #( ( 5 ) ( 9 ) ).
 
-    lv_result = z_humaneval_121=>solution( lt_input ).
+    lv_result = z_humaneval_121=>solution( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -77,7 +77,7 @@ CLASS ltcl_test_humaneval_121 IMPLEMENTATION.
 
     lt_input = VALUE #( ( 2 ) ( 4 ) ( 8 ) ).
 
-    lv_result = z_humaneval_121=>solution( lt_input ).
+    lv_result = z_humaneval_121=>solution( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -91,7 +91,7 @@ CLASS ltcl_test_humaneval_121 IMPLEMENTATION.
 
     lt_input = VALUE #( ( 30 ) ( 13 ) ( 23 ) ( 32 ) ).
 
-    lv_result = z_humaneval_121=>solution( lt_input ).
+    lv_result = z_humaneval_121=>solution( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -105,7 +105,7 @@ CLASS ltcl_test_humaneval_121 IMPLEMENTATION.
 
     lt_input = VALUE #( ( 3 ) ( 13 ) ( 2 ) ( 9 ) ).
 
-    lv_result = z_humaneval_121=>solution( lt_input ).
+    lv_result = z_humaneval_121=>solution( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result

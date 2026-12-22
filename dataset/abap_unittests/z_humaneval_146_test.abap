@@ -21,7 +21,7 @@ CLASS ltcl_test_special_filter IMPLEMENTATION.
           result TYPE i.
 
     input = VALUE #( ( 5 ) ( -2 ) ( 1 ) ( -5 ) ).
-    result = z_humaneval_146=>special_filter( input ).
+    result = z_humaneval_146=>special_filter( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -30,7 +30,7 @@ CLASS ltcl_test_special_filter IMPLEMENTATION.
           result TYPE i.
 
     input = VALUE #( ( 15 ) ( -73 ) ( 14 ) ( -15 ) ).
-    result = z_humaneval_146=>special_filter( input ).
+    result = z_humaneval_146=>special_filter( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 1 ).
   ENDMETHOD.
 
@@ -39,7 +39,7 @@ CLASS ltcl_test_special_filter IMPLEMENTATION.
           result TYPE i.
 
     input = VALUE #( ( 33 ) ( -2 ) ( -3 ) ( 45 ) ( 21 ) ( 109 ) ).
-    result = z_humaneval_146=>special_filter( input ).
+    result = z_humaneval_146=>special_filter( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 2 ).
   ENDMETHOD.
 
@@ -48,7 +48,7 @@ CLASS ltcl_test_special_filter IMPLEMENTATION.
           result TYPE i.
 
     input = VALUE #( ( 43 ) ( -12 ) ( 93 ) ( 125 ) ( 121 ) ( 109 ) ).
-    result = z_humaneval_146=>special_filter( input ).
+    result = z_humaneval_146=>special_filter( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 4 ).
   ENDMETHOD.
 
@@ -57,7 +57,7 @@ CLASS ltcl_test_special_filter IMPLEMENTATION.
           result TYPE i.
 
     input = VALUE #( ( 71 ) ( -2 ) ( -33 ) ( 75 ) ( 21 ) ( 19 ) ).
-    result = z_humaneval_146=>special_filter( input ).
+    result = z_humaneval_146=>special_filter( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 3 ).
   ENDMETHOD.
 
@@ -66,7 +66,7 @@ CLASS ltcl_test_special_filter IMPLEMENTATION.
           result TYPE i.
 
     input = VALUE #( ( 1 ) ).
-    result = z_humaneval_146=>special_filter( input ).
+    result = z_humaneval_146=>special_filter( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -75,7 +75,7 @@ CLASS ltcl_test_special_filter IMPLEMENTATION.
           result TYPE i.
 
     input = VALUE #( ).
-    result = z_humaneval_146=>special_filter( input ).
+    result = z_humaneval_146=>special_filter( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 

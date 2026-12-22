@@ -27,7 +27,7 @@ CLASS z_humaneval_007_test IMPLEMENTATION.
 
     CLEAR: input_strings, expected_result.
     result = z_humaneval_007=>filter_by_substring(
-    strings = input_strings
+    strings = CONV #( input_strings )
     substring = 'john' ).
 
     assert_equals( act = result exp = expected_result ).
@@ -51,7 +51,7 @@ CLASS z_humaneval_007_test IMPLEMENTATION.
     APPEND 'xxx' TO expected_result.
 
     result = z_humaneval_007=>filter_by_substring(
-    strings = input_strings
+    strings = CONV #( input_strings )
     substring = 'xxx' ).
 
     assert_equals( act = result exp = expected_result ).
@@ -76,7 +76,7 @@ CLASS z_humaneval_007_test IMPLEMENTATION.
     APPEND 'xxx' TO expected_result.
 
     result = z_humaneval_007=>filter_by_substring(
-    strings = input_strings
+    strings = CONV #( input_strings )
     substring = 'xx' ).
 
     assert_equals( act = result exp = expected_result ).
@@ -97,7 +97,7 @@ CLASS z_humaneval_007_test IMPLEMENTATION.
     APPEND 'prune' TO expected_result.
 
     result = z_humaneval_007=>filter_by_substring(
-    strings = input_strings
+    strings = CONV #( input_strings )
     substring = 'run' ).
 
     assert_equals( act = result exp = expected_result ).

@@ -27,7 +27,7 @@ CLASS ltcl_test_z_humaneval_105 IMPLEMENTATION.
             'Three' TO lt_expected, 'Two' TO lt_expected, 'Two' TO lt_expected,
             'One' TO lt_expected, 'One' TO lt_expected.
 
-    lt_actual = z_humaneval_105=>by_length( lt_input ).
+    lt_actual = z_humaneval_105=>by_length( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_actual
@@ -40,7 +40,7 @@ CLASS ltcl_test_z_humaneval_105 IMPLEMENTATION.
           lt_expected TYPE string_table,
           lt_actual   TYPE string_table.
 
-    lt_actual = z_humaneval_105=>by_length( lt_input ).
+    lt_actual = z_humaneval_105=>by_length( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_actual
@@ -57,7 +57,7 @@ CLASS ltcl_test_z_humaneval_105 IMPLEMENTATION.
 
     APPEND: 'One' TO lt_expected.
 
-    lt_actual = z_humaneval_105=>by_length( lt_input ).
+    lt_actual = z_humaneval_105=>by_length( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_actual
@@ -74,7 +74,7 @@ CLASS ltcl_test_z_humaneval_105 IMPLEMENTATION.
 
     APPEND: 'Three' TO lt_expected, 'Two' TO lt_expected, 'One' TO lt_expected.
 
-    lt_actual = z_humaneval_105=>by_length( lt_input ).
+    lt_actual = z_humaneval_105=>by_length( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_actual
@@ -91,7 +91,7 @@ CLASS ltcl_test_z_humaneval_105 IMPLEMENTATION.
 
     APPEND: 'Nine' TO lt_expected, 'Eight' TO lt_expected, 'Four' TO lt_expected.
 
-    lt_actual = z_humaneval_105=>by_length( lt_input ).
+    lt_actual = z_humaneval_105=>by_length( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_actual

@@ -4,6 +4,7 @@ CLASS ltcl_test_mad DEFINITION
   RISK LEVEL HARMLESS.
 
   PRIVATE SECTION.
+    TYPES tt_numbers TYPE STANDARD TABLE OF decfloat34 WITH EMPTY KEY.
     METHODS: test_case_1 FOR TESTING,
       test_case_2 FOR TESTING,
       test_case_3 FOR TESTING.
@@ -17,7 +18,7 @@ CLASS ltcl_test_mad IMPLEMENTATION.
 
     expected = 2 / 3.
 
-    result = z_humaneval_004=>mean_absolute_deviation( VALUE #( ( CONV #( '1.0' ) ) ( CONV #( '2.0' ) ) ( CONV #( '3.0' ) ) ) ).
+    result = z_humaneval_004=>mean_absolute_deviation( CONV #( VALUE tt_numbers( ( CONV #( '1.0' ) ) ( CONV #( '2.0' ) ) ( CONV #( '3.0' ) ) ) ) ).
     diff = abs( result - expected ).
 
     cl_abap_unit_assert=>assert_true(
@@ -33,7 +34,7 @@ CLASS ltcl_test_mad IMPLEMENTATION.
 
     expected = '1.0'.
 
-    result = z_humaneval_004=>mean_absolute_deviation( VALUE #( ( CONV #( '1.0' ) ) ( CONV #( '2.0' ) ) ( CONV #( '3.0' ) ) ( CONV #( '4.0' ) ) ) ).
+    result = z_humaneval_004=>mean_absolute_deviation( CONV #( VALUE tt_numbers( ( CONV #( '1.0' ) ) ( CONV #( '2.0' ) ) ( CONV #( '3.0' ) ) ( CONV #( '4.0' ) ) ) ) ).
     diff = abs( result - expected ).
 
     cl_abap_unit_assert=>assert_true(
@@ -49,7 +50,7 @@ CLASS ltcl_test_mad IMPLEMENTATION.
 
     expected = 6 / 5.
 
-    result = z_humaneval_004=>mean_absolute_deviation( VALUE #( ( CONV #( '1.0' ) ) ( CONV #( '2.0' ) ) ( CONV #( '3.0' ) ) ( CONV #( '4.0' ) ) ( CONV #( '5.0' ) ) ) ).
+    result = z_humaneval_004=>mean_absolute_deviation( CONV #( VALUE tt_numbers( ( CONV #( '1.0' ) ) ( CONV #( '2.0' ) ) ( CONV #( '3.0' ) ) ( CONV #( '4.0' ) ) ( CONV #( '5.0' ) ) ) ) ).
     diff = abs( result - expected ).
 
     cl_abap_unit_assert=>assert_true(

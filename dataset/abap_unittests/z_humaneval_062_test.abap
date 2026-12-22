@@ -18,7 +18,7 @@ CLASS ltcl_test_derivative IMPLEMENTATION.
 
     lv_input = VALUE #( ( 3 ) ( 1 ) ( 2 ) ( 4 ) ( 5 ) ).
     lv_expected = VALUE #( ( 1 ) ( 4 ) ( 12 ) ( 20 ) ).
-    lv_actual = z_humaneval_062=>derivative( lv_input ).
+    lv_actual = z_humaneval_062=>derivative( CONV #( lv_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_actual
@@ -32,7 +32,7 @@ CLASS ltcl_test_derivative IMPLEMENTATION.
 
     lv_input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ).
     lv_expected = VALUE #( ( 2 ) ( 6 ) ).
-    lv_actual = z_humaneval_062=>derivative( lv_input ).
+    lv_actual = z_humaneval_062=>derivative( CONV #( lv_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_actual
@@ -46,7 +46,7 @@ CLASS ltcl_test_derivative IMPLEMENTATION.
 
     lv_input = VALUE #( ( 3 ) ( 2 ) ( 1 ) ).
     lv_expected = VALUE #( ( 2 ) ( 2 ) ).
-    lv_actual = z_humaneval_062=>derivative( lv_input ).
+    lv_actual = z_humaneval_062=>derivative( CONV #( lv_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_actual
@@ -60,7 +60,7 @@ CLASS ltcl_test_derivative IMPLEMENTATION.
 
     lv_input = VALUE #( ( 3 ) ( 2 ) ( 1 ) ( 0 ) ( 4 ) ).
     lv_expected = VALUE #( ( 2 ) ( 2 ) ( 0 ) ( 16 ) ).
-    lv_actual = z_humaneval_062=>derivative( lv_input ).
+    lv_actual = z_humaneval_062=>derivative( CONV #( lv_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_actual
@@ -74,7 +74,7 @@ CLASS ltcl_test_derivative IMPLEMENTATION.
 
     lv_input = VALUE #( ( 1 ) ).
     lv_expected = VALUE #( ).
-    lv_actual = z_humaneval_062=>derivative( lv_input ).
+    lv_actual = z_humaneval_062=>derivative( CONV #( lv_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_actual

@@ -33,7 +33,7 @@ CLASS ltcl_test_sort_array IMPLEMENTATION.
     APPEND 3 TO expected.
     APPEND 5 TO expected.
 
-    actual = z_humaneval_116=>sort_array( input ).
+    actual = z_humaneval_116=>sort_array( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -58,7 +58,7 @@ CLASS ltcl_test_sort_array IMPLEMENTATION.
     APPEND -5 TO expected.
     APPEND -3 TO expected.
 
-    actual = z_humaneval_116=>sort_array( input ).
+    actual = z_humaneval_116=>sort_array( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -83,7 +83,7 @@ CLASS ltcl_test_sort_array IMPLEMENTATION.
     APPEND 4 TO expected.
     APPEND 3 TO expected.
 
-    actual = z_humaneval_116=>sort_array( input ).
+    actual = z_humaneval_116=>sort_array( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -96,7 +96,7 @@ CLASS ltcl_test_sort_array IMPLEMENTATION.
           expected TYPE int4_table,
           actual   TYPE int4_table.
 
-    actual = z_humaneval_116=>sort_array( input ).
+    actual = z_humaneval_116=>sort_array( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -133,7 +133,7 @@ CLASS ltcl_test_sort_array IMPLEMENTATION.
     APPEND 7 TO expected.
     APPEND 77 TO expected.
 
-    actual = z_humaneval_116=>sort_array( input ).
+    actual = z_humaneval_116=>sort_array( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -160,7 +160,7 @@ CLASS ltcl_test_sort_array IMPLEMENTATION.
     APPEND 12 TO expected.
     APPEND 44 TO expected.
 
-    actual = z_humaneval_116=>sort_array( input ).
+    actual = z_humaneval_116=>sort_array( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -185,7 +185,7 @@ CLASS ltcl_test_sort_array IMPLEMENTATION.
     APPEND 16 TO expected.
     APPEND 32 TO expected.
 
-    actual = z_humaneval_116=>sort_array( input ).
+    actual = z_humaneval_116=>sort_array( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual

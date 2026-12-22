@@ -19,7 +19,7 @@ CLASS ltcl_test_triples_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE TABLE OF i.
     lt_input = VALUE #( ( 1 ) ( 3 ) ( 5 ) ( 0 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_040=>triples_sum_to_zero( lt_input )
+      act = z_humaneval_040=>triples_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -27,7 +27,7 @@ CLASS ltcl_test_triples_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE TABLE OF i.
     lt_input = VALUE #( ( 1 ) ( 3 ) ( 5 ) ( -1 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_040=>triples_sum_to_zero( lt_input )
+      act = z_humaneval_040=>triples_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -35,7 +35,7 @@ CLASS ltcl_test_triples_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE TABLE OF i.
     lt_input = VALUE #( ( 1 ) ( 3 ) ( -2 ) ( 1 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_040=>triples_sum_to_zero( lt_input )
+      act = z_humaneval_040=>triples_sum_to_zero( CONV #( lt_input ) )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -43,7 +43,7 @@ CLASS ltcl_test_triples_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE TABLE OF i.
     lt_input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 7 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_040=>triples_sum_to_zero( lt_input )
+      act = z_humaneval_040=>triples_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -51,7 +51,7 @@ CLASS ltcl_test_triples_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE TABLE OF i.
     lt_input = VALUE #( ( 1 ) ( 2 ) ( 5 ) ( 7 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_040=>triples_sum_to_zero( lt_input )
+      act = z_humaneval_040=>triples_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -59,7 +59,7 @@ CLASS ltcl_test_triples_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE TABLE OF i.
     lt_input = VALUE #( ( 2 ) ( 4 ) ( -5 ) ( 3 ) ( 9 ) ( 7 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_040=>triples_sum_to_zero( lt_input )
+      act = z_humaneval_040=>triples_sum_to_zero( CONV #( lt_input ) )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -67,7 +67,7 @@ CLASS ltcl_test_triples_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE TABLE OF i.
     lt_input = VALUE #( ( 1 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_040=>triples_sum_to_zero( lt_input )
+      act = z_humaneval_040=>triples_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -75,7 +75,7 @@ CLASS ltcl_test_triples_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE TABLE OF i.
     lt_input = VALUE #( ( 1 ) ( 3 ) ( 5 ) ( -100 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_040=>triples_sum_to_zero( lt_input )
+      act = z_humaneval_040=>triples_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -83,7 +83,7 @@ CLASS ltcl_test_triples_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE TABLE OF i.
     lt_input = VALUE #( ( 100 ) ( 3 ) ( 5 ) ( -100 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_040=>triples_sum_to_zero( lt_input )
+      act = z_humaneval_040=>triples_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 

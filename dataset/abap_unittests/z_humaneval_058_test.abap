@@ -17,7 +17,7 @@ CLASS ltcl_test_common IMPLEMENTATION.
     l2 = VALUE #( ( 5 ) ( 7 ) ( 1 ) ( 5 ) ( 9 ) ( 653 ) ( 121 ) ).
     expected = VALUE #( ( 1 ) ( 5 ) ( 653 ) ).
 
-    result = z_humaneval_058=>common( l1 = l1 l2 = l2 ).
+    result = z_humaneval_058=>common( l1 = CONV #( l1 ) l2 = CONV #( l2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -32,7 +32,7 @@ CLASS ltcl_test_common IMPLEMENTATION.
     l2 = VALUE #( ( 3 ) ( 2 ) ).
     expected = VALUE #( ( 2 ) ( 3 ) ).
 
-    result = z_humaneval_058=>common( l1 = l1 l2 = l2 ).
+    result = z_humaneval_058=>common( l1 = CONV #( l1 ) l2 = CONV #( l2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -47,7 +47,7 @@ CLASS ltcl_test_common IMPLEMENTATION.
     l2 = VALUE #( ( 3 ) ( 2 ) ( 4 ) ).
     expected = VALUE #( ( 2 ) ( 3 ) ( 4 ) ).
 
-    result = z_humaneval_058=>common( l1 = l1 l2 = l2 ).
+    result = z_humaneval_058=>common( l1 = CONV #( l1 ) l2 = CONV #( l2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -62,7 +62,7 @@ CLASS ltcl_test_common IMPLEMENTATION.
     l2 = VALUE #( ).
     expected = VALUE #( ).
 
-    result = z_humaneval_058=>common( l1 = l1 l2 = l2 ).
+    result = z_humaneval_058=>common( l1 = CONV #( l1 ) l2 = CONV #( l2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.

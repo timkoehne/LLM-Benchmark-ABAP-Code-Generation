@@ -6,6 +6,7 @@ CLASS lhc_z_humaneval_021 DEFINITION
   CREATE PUBLIC.
 
   PUBLIC SECTION.
+    TYPES tt_numbers TYPE STANDARD TABLE OF decfloat34 WITH EMPTY KEY.
     TYPES: tt_result TYPE STANDARD TABLE OF f WITH NON-UNIQUE DEFAULT KEY.
     METHODS test_case_1 FOR TESTING.
     METHODS test_case_2 FOR TESTING.
@@ -25,8 +26,13 @@ CLASS lhc_z_humaneval_021 IMPLEMENTATION.
     DATA: lt_result   TYPE tt_result,
           lt_expected TYPE STANDARD TABLE OF f.
 
-    lt_result = z_humaneval_021=>rescale_to_unit( numbers = VALUE #( ( CONV #( 2 ) ) ( CONV #( '49.9' ) ) ) ).
+    lt_result = z_humaneval_021=>rescale_to_unit( numbers = CONV #( VALUE tt_numbers( ( CONV #( 2 ) ) ( CONV #( '49.9' ) ) ) ) ).
     lt_expected = VALUE #( ( CONV f( 0 ) ) ( CONV f( 1 ) ) ).
+
+    cl_abap_unit_assert=>assert_equals(
+      act = lines( lt_result )
+      exp = lines( lt_expected )
+      msg = 'Test case 1 failed: wrong number of rows' ).
 
     LOOP AT lt_result INTO DATA(result_entry).
       READ TABLE lt_expected INDEX sy-tabix INTO DATA(expected_value).
@@ -41,8 +47,13 @@ CLASS lhc_z_humaneval_021 IMPLEMENTATION.
     DATA: lt_result   TYPE tt_result,
           lt_expected TYPE STANDARD TABLE OF f.
 
-    lt_result = z_humaneval_021=>rescale_to_unit( numbers = VALUE #( ( CONV #( 100 ) ) ( CONV #( '49.9' ) ) ) ).
+    lt_result = z_humaneval_021=>rescale_to_unit( numbers = CONV #( VALUE tt_numbers( ( CONV #( 100 ) ) ( CONV #( '49.9' ) ) ) ) ).
     lt_expected = VALUE #( ( CONV f( 1 ) ) ( CONV f( 0 ) ) ).
+
+    cl_abap_unit_assert=>assert_equals(
+      act = lines( lt_result )
+      exp = lines( lt_expected )
+      msg = 'Test case 2 failed: wrong number of rows' ).
 
     LOOP AT lt_result INTO DATA(result_entry).
       READ TABLE lt_expected INDEX sy-tabix INTO DATA(expected_value).
@@ -57,8 +68,13 @@ CLASS lhc_z_humaneval_021 IMPLEMENTATION.
     DATA: lt_result   TYPE tt_result,
           lt_expected TYPE STANDARD TABLE OF f.
 
-    lt_result = z_humaneval_021=>rescale_to_unit( numbers = VALUE #( ( CONV #( 1 ) ) ( CONV #( 2 ) ) ( CONV #( 3 ) ) ( CONV #( 4 ) ) ( CONV #( 5 ) ) ) ).
+    lt_result = z_humaneval_021=>rescale_to_unit( numbers = CONV #( VALUE tt_numbers( ( CONV #( 1 ) ) ( CONV #( 2 ) ) ( CONV #( 3 ) ) ( CONV #( 4 ) ) ( CONV #( 5 ) ) ) ) ).
     lt_expected = VALUE #( ( CONV f( 0 ) ) ( CONV f( '0.25' ) ) ( CONV f( '0.5' ) ) ( CONV f( '0.75' ) ) ( CONV f( 1 ) ) ).
+
+    cl_abap_unit_assert=>assert_equals(
+      act = lines( lt_result )
+      exp = lines( lt_expected )
+      msg = 'Test case 3 failed: wrong number of rows' ).
 
     LOOP AT lt_result INTO DATA(result_entry).
       READ TABLE lt_expected INDEX sy-tabix INTO DATA(expected_value).
@@ -73,8 +89,13 @@ CLASS lhc_z_humaneval_021 IMPLEMENTATION.
     DATA: lt_result   TYPE tt_result,
           lt_expected TYPE STANDARD TABLE OF f.
 
-    lt_result = z_humaneval_021=>rescale_to_unit( numbers = VALUE #( ( CONV #( 2 ) ) ( CONV #( 1 ) ) ( CONV #( 5 ) ) ( CONV #( 3 ) ) ( CONV #( 4 ) ) ) ).
+    lt_result = z_humaneval_021=>rescale_to_unit( numbers = CONV #( VALUE tt_numbers( ( CONV #( 2 ) ) ( CONV #( 1 ) ) ( CONV #( 5 ) ) ( CONV #( 3 ) ) ( CONV #( 4 ) ) ) ) ).
     lt_expected = VALUE #( ( CONV f( '0.25' ) ) ( CONV f( 0 ) ) ( CONV f( 1 ) ) ( CONV f( '0.5' ) ) ( CONV f( '0.75' ) ) ).
+
+    cl_abap_unit_assert=>assert_equals(
+      act = lines( lt_result )
+      exp = lines( lt_expected )
+      msg = 'Test case 4 failed: wrong number of rows' ).
 
     LOOP AT lt_result INTO DATA(result_entry).
       READ TABLE lt_expected INDEX sy-tabix INTO DATA(expected_value).
@@ -89,8 +110,13 @@ CLASS lhc_z_humaneval_021 IMPLEMENTATION.
     DATA: lt_result   TYPE tt_result,
           lt_expected TYPE STANDARD TABLE OF f.
 
-    lt_result = z_humaneval_021=>rescale_to_unit( numbers = VALUE #( ( CONV #( 12 ) ) ( CONV #( 11 ) ) ( CONV #( 15 ) ) ( CONV #( 13 ) ) ( CONV #( 14 ) ) ) ).
+    lt_result = z_humaneval_021=>rescale_to_unit( numbers = CONV #( VALUE tt_numbers( ( CONV #( 12 ) ) ( CONV #( 11 ) ) ( CONV #( 15 ) ) ( CONV #( 13 ) ) ( CONV #( 14 ) ) ) ) ).
     lt_expected = VALUE #( ( CONV f( '0.25' ) ) ( CONV f( 0 ) ) ( CONV f( 1 ) ) ( CONV f( '0.5' ) ) ( CONV f( '0.75' ) ) ).
+
+    cl_abap_unit_assert=>assert_equals(
+      act = lines( lt_result )
+      exp = lines( lt_expected )
+      msg = 'Test case 5 failed: wrong number of rows' ).
 
     LOOP AT lt_result INTO DATA(result_entry).
       READ TABLE lt_expected INDEX sy-tabix INTO DATA(expected_value).

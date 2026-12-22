@@ -17,7 +17,7 @@ CLASS ltc_test_median IMPLEMENTATION.
           lv_expected TYPE f VALUE 3.
 
     lt_input = VALUE #( ( 3 ) ( 1 ) ( 2 ) ( 4 ) ( 5 ) ).
-    lv_result = z_humaneval_047=>median( lt_input ).
+    lv_result = z_humaneval_047=>median( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -30,7 +30,7 @@ CLASS ltc_test_median IMPLEMENTATION.
           lv_expected TYPE f VALUE '8.0'.
 
     lt_input = VALUE #( ( -10 ) ( 4 ) ( 6 ) ( 1000 ) ( 10 ) ( 20 ) ).
-    lv_result = z_humaneval_047=>median( lt_input ).
+    lv_result = z_humaneval_047=>median( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -43,7 +43,7 @@ CLASS ltc_test_median IMPLEMENTATION.
           lv_expected TYPE f VALUE 5.
 
     lt_input = VALUE #( ( 5 ) ).
-    lv_result = z_humaneval_047=>median( lt_input ).
+    lv_result = z_humaneval_047=>median( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -56,7 +56,7 @@ CLASS ltc_test_median IMPLEMENTATION.
           lv_expected TYPE f VALUE '5.5'.
 
     lt_input = VALUE #( ( 6 ) ( 5 ) ).
-    lv_result = z_humaneval_047=>median( lt_input ).
+    lv_result = z_humaneval_047=>median( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -69,7 +69,7 @@ CLASS ltc_test_median IMPLEMENTATION.
           lv_expected TYPE f VALUE 7.
 
     lt_input = VALUE #( ( 8 ) ( 1 ) ( 3 ) ( 9 ) ( 9 ) ( 2 ) ( 7 ) ).
-    lv_result = z_humaneval_047=>median( lt_input ).
+    lv_result = z_humaneval_047=>median( CONV #( lt_input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result

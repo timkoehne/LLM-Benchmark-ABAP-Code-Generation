@@ -32,7 +32,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
     APPEND 2 TO nums.
     APPEND 4 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 1 ).
   ENDMETHOD.
 
@@ -44,7 +44,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
     APPEND -2 TO nums.
     APPEND -3 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -6 ).
   ENDMETHOD.
 
@@ -58,7 +58,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
     APPEND 2 TO nums.
     APPEND -10 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -14 ).
   ENDMETHOD.
 
@@ -68,7 +68,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
 
     APPEND -9999999 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -9999999 ).
   ENDMETHOD.
 
@@ -81,7 +81,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
     APPEND 20 TO nums.
     APPEND 1000000 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -95,7 +95,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
     APPEND 10 TO nums.
     APPEND -5 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -6 ).
   ENDMETHOD.
 
@@ -110,7 +110,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
     APPEND 10 TO nums.
     APPEND -5 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -6 ).
   ENDMETHOD.
 
@@ -125,7 +125,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
     APPEND 3 TO nums.
     APPEND 4 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 3 ).
   ENDMETHOD.
 
@@ -140,7 +140,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
     APPEND 0 TO nums.
     APPEND -2 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -33 ).
   ENDMETHOD.
 
@@ -150,7 +150,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
 
     APPEND -10 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -10 ).
   ENDMETHOD.
 
@@ -160,7 +160,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
 
     APPEND 7 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 7 ).
   ENDMETHOD.
 
@@ -171,7 +171,7 @@ CLASS ltcl_test_min_sub_array_sum IMPLEMENTATION.
     APPEND 1 TO nums.
     APPEND -1 TO nums.
 
-    result = z_humaneval_114=>min_sub_array_sum( nums ).
+    result = z_humaneval_114=>min_sub_array_sum( CONV #( nums ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -1 ).
   ENDMETHOD.
 

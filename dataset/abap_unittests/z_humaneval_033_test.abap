@@ -24,7 +24,7 @@ CLASS ltc_sort_third_test IMPLEMENTATION.
     input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ).
     expected = VALUE #( ( 1 ) ( 2 ) ( 3 ) ).
 
-    actual = z_humaneval_033=>sort_third( input ).
+    actual = z_humaneval_033=>sort_third( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -41,7 +41,7 @@ CLASS ltc_sort_third_test IMPLEMENTATION.
     input = VALUE #( ( 5 ) ( 3 ) ( -5 ) ( 2 ) ( -3 ) ( 3 ) ( 9 ) ( 0 ) ( 123 ) ( 1 ) ( -10 ) ).
     expected = VALUE #( ( 1 ) ( 3 ) ( -5 ) ( 2 ) ( -3 ) ( 3 ) ( 5 ) ( 0 ) ( 123 ) ( 9 ) ( -10 ) ).
 
-    actual = z_humaneval_033=>sort_third( input ).
+    actual = z_humaneval_033=>sort_third( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -58,7 +58,7 @@ CLASS ltc_sort_third_test IMPLEMENTATION.
     input = VALUE #( ( 5 ) ( 8 ) ( -12 ) ( 4 ) ( 23 ) ( 2 ) ( 3 ) ( 11 ) ( 12 ) ( -10 ) ).
     expected = VALUE #( ( -10 ) ( 8 ) ( -12 ) ( 3 ) ( 23 ) ( 2 ) ( 4 ) ( 11 ) ( 12 ) ( 5 ) ).
 
-    actual = z_humaneval_033=>sort_third( input ).
+    actual = z_humaneval_033=>sort_third( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -75,7 +75,7 @@ CLASS ltc_sort_third_test IMPLEMENTATION.
     input = VALUE #( ( 5 ) ( 6 ) ( 3 ) ( 4 ) ( 8 ) ( 9 ) ( 2 ) ).
     expected = VALUE #( ( 2 ) ( 6 ) ( 3 ) ( 4 ) ( 8 ) ( 9 ) ( 5 ) ).
 
-    actual = z_humaneval_033=>sort_third( input ).
+    actual = z_humaneval_033=>sort_third( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -92,7 +92,7 @@ CLASS ltc_sort_third_test IMPLEMENTATION.
     input = VALUE #( ( 5 ) ( 8 ) ( 3 ) ( 4 ) ( 6 ) ( 9 ) ( 2 ) ).
     expected = VALUE #( ( 2 ) ( 8 ) ( 3 ) ( 4 ) ( 6 ) ( 9 ) ( 5 ) ).
 
-    actual = z_humaneval_033=>sort_third( input ).
+    actual = z_humaneval_033=>sort_third( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -109,7 +109,7 @@ CLASS ltc_sort_third_test IMPLEMENTATION.
     input = VALUE #( ( 5 ) ( 6 ) ( 9 ) ( 4 ) ( 8 ) ( 3 ) ( 2 ) ).
     expected = VALUE #( ( 2 ) ( 6 ) ( 9 ) ( 4 ) ( 8 ) ( 3 ) ( 5 ) ).
 
-    actual = z_humaneval_033=>sort_third( input ).
+    actual = z_humaneval_033=>sort_third( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -126,7 +126,7 @@ CLASS ltc_sort_third_test IMPLEMENTATION.
     input = VALUE #( ( 5 ) ( 6 ) ( 3 ) ( 4 ) ( 8 ) ( 9 ) ( 2 ) ( 1 ) ).
     expected = VALUE #( ( 2 ) ( 6 ) ( 3 ) ( 4 ) ( 8 ) ( 9 ) ( 5 ) ( 1 ) ).
 
-    actual = z_humaneval_033=>sort_third( input ).
+    actual = z_humaneval_033=>sort_third( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual

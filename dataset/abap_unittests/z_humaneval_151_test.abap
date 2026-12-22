@@ -18,7 +18,7 @@ CLASS ltcl_test_double_difference IMPLEMENTATION.
     DATA: lst    TYPE tt_int_table,
           result TYPE i.
 
-    result = z_humaneval_151=>double_the_difference( lst ).
+    result = z_humaneval_151=>double_the_difference( CONV #( lst ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -28,7 +28,7 @@ CLASS ltcl_test_double_difference IMPLEMENTATION.
 
     APPEND 5 TO lst.
     APPEND 4 TO lst.
-    result = z_humaneval_151=>double_the_difference( lst ).
+    result = z_humaneval_151=>double_the_difference( CONV #( lst ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 25 ).
   ENDMETHOD.
 
@@ -39,7 +39,7 @@ CLASS ltcl_test_double_difference IMPLEMENTATION.
     APPEND -10 TO lst.
     APPEND -20 TO lst.
     APPEND -30 TO lst.
-    result = z_humaneval_151=>double_the_difference( lst ).
+    result = z_humaneval_151=>double_the_difference( CONV #( lst ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -50,7 +50,7 @@ CLASS ltcl_test_double_difference IMPLEMENTATION.
     APPEND -1 TO lst.
     APPEND -2 TO lst.
     APPEND 8 TO lst.
-    result = z_humaneval_151=>double_the_difference( lst ).
+    result = z_humaneval_151=>double_the_difference( CONV #( lst ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -60,7 +60,7 @@ CLASS ltcl_test_double_difference IMPLEMENTATION.
 
     APPEND 3 TO lst.
     APPEND 5 TO lst.
-    result = z_humaneval_151=>double_the_difference( lst ).
+    result = z_humaneval_151=>double_the_difference( CONV #( lst ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 34 ).
   ENDMETHOD.
 
@@ -79,7 +79,7 @@ CLASS ltcl_test_double_difference IMPLEMENTATION.
       APPEND lv_num TO lst.
     ENDDO.
 
-    result = z_humaneval_151=>double_the_difference( lst ).
+    result = z_humaneval_151=>double_the_difference( CONV #( lst ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 ENDCLASS.

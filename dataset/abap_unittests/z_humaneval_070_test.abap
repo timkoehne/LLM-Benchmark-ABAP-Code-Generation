@@ -22,7 +22,7 @@ CLASS ltcl_test_strange_sort IMPLEMENTATION.
 
     input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ).
     expected = VALUE #( ( 1 ) ( 4 ) ( 2 ) ( 3 ) ).
-    actual = z_humaneval_070=>strange_sort_list( input ).
+    actual = z_humaneval_070=>strange_sort_list( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals( act = actual exp = expected ).
   ENDMETHOD.
@@ -34,7 +34,7 @@ CLASS ltcl_test_strange_sort IMPLEMENTATION.
 
     input = VALUE #( ( 5 ) ( 6 ) ( 7 ) ( 8 ) ( 9 ) ).
     expected = VALUE #( ( 5 ) ( 9 ) ( 6 ) ( 8 ) ( 7 ) ).
-    actual = z_humaneval_070=>strange_sort_list( input ).
+    actual = z_humaneval_070=>strange_sort_list( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals( act = actual exp = expected ).
   ENDMETHOD.
@@ -46,7 +46,7 @@ CLASS ltcl_test_strange_sort IMPLEMENTATION.
 
     input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 5 ) ).
     expected = VALUE #( ( 1 ) ( 5 ) ( 2 ) ( 4 ) ( 3 ) ).
-    actual = z_humaneval_070=>strange_sort_list( input ).
+    actual = z_humaneval_070=>strange_sort_list( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals( act = actual exp = expected ).
   ENDMETHOD.
@@ -58,7 +58,7 @@ CLASS ltcl_test_strange_sort IMPLEMENTATION.
 
     input = VALUE #( ( 5 ) ( 6 ) ( 7 ) ( 8 ) ( 9 ) ( 1 ) ).
     expected = VALUE #( ( 1 ) ( 9 ) ( 5 ) ( 8 ) ( 6 ) ( 7 ) ).
-    actual = z_humaneval_070=>strange_sort_list( input ).
+    actual = z_humaneval_070=>strange_sort_list( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals( act = actual exp = expected ).
   ENDMETHOD.
@@ -70,7 +70,7 @@ CLASS ltcl_test_strange_sort IMPLEMENTATION.
 
     input = VALUE #( ( 5 ) ( 5 ) ( 5 ) ( 5 ) ).
     expected = VALUE #( ( 5 ) ( 5 ) ( 5 ) ( 5 ) ).
-    actual = z_humaneval_070=>strange_sort_list( input ).
+    actual = z_humaneval_070=>strange_sort_list( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals( act = actual exp = expected ).
   ENDMETHOD.
@@ -82,7 +82,7 @@ CLASS ltcl_test_strange_sort IMPLEMENTATION.
 
     input = VALUE #( ).
     expected = VALUE #( ).
-    actual = z_humaneval_070=>strange_sort_list( input ).
+    actual = z_humaneval_070=>strange_sort_list( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals( act = actual exp = expected ).
   ENDMETHOD.
@@ -94,7 +94,7 @@ CLASS ltcl_test_strange_sort IMPLEMENTATION.
 
     input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 5 ) ( 6 ) ( 7 ) ( 8 ) ).
     expected = VALUE #( ( 1 ) ( 8 ) ( 2 ) ( 7 ) ( 3 ) ( 6 ) ( 4 ) ( 5 ) ).
-    actual = z_humaneval_070=>strange_sort_list( input ).
+    actual = z_humaneval_070=>strange_sort_list( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals( act = actual exp = expected ).
   ENDMETHOD.
@@ -106,7 +106,7 @@ CLASS ltcl_test_strange_sort IMPLEMENTATION.
 
     input = VALUE #( ( 0 ) ( 2 ) ( 2 ) ( 2 ) ( 5 ) ( 5 ) ( -5 ) ( -5 ) ).
     expected = VALUE #( ( -5 ) ( 5 ) ( -5 ) ( 5 ) ( 0 ) ( 2 ) ( 2 ) ( 2 ) ).
-    actual = z_humaneval_070=>strange_sort_list( input ).
+    actual = z_humaneval_070=>strange_sort_list( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals( act = actual exp = expected ).
   ENDMETHOD.
@@ -118,7 +118,7 @@ CLASS ltcl_test_strange_sort IMPLEMENTATION.
 
     input = VALUE #( ( 111111 ) ).
     expected = VALUE #( ( 111111 ) ).
-    actual = z_humaneval_070=>strange_sort_list( input ).
+    actual = z_humaneval_070=>strange_sort_list( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals( act = actual exp = expected ).
   ENDMETHOD.

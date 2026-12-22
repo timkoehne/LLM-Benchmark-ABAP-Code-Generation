@@ -21,7 +21,7 @@ CLASS ltcl_test_pluck IMPLEMENTATION.
 
     input = VALUE #( ( 4 ) ( 2 ) ( 3 ) ).
     expected = VALUE #( ( 2 ) ( 1 ) ).
-    actual = z_humaneval_068=>pluck( input ).
+    actual = z_humaneval_068=>pluck( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -36,7 +36,7 @@ CLASS ltcl_test_pluck IMPLEMENTATION.
 
     input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ).
     expected = VALUE #( ( 2 ) ( 1 ) ).
-    actual = z_humaneval_068=>pluck( input ).
+    actual = z_humaneval_068=>pluck( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -51,7 +51,7 @@ CLASS ltcl_test_pluck IMPLEMENTATION.
 
     input = VALUE #( ).
     expected = VALUE #( ).
-    actual = z_humaneval_068=>pluck( input ).
+    actual = z_humaneval_068=>pluck( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -66,7 +66,7 @@ CLASS ltcl_test_pluck IMPLEMENTATION.
 
     input = VALUE #( ( 5 ) ( 0 ) ( 3 ) ( 0 ) ( 4 ) ( 2 ) ).
     expected = VALUE #( ( 0 ) ( 1 ) ).
-    actual = z_humaneval_068=>pluck( input ).
+    actual = z_humaneval_068=>pluck( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -81,7 +81,7 @@ CLASS ltcl_test_pluck IMPLEMENTATION.
 
     input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 0 ) ( 5 ) ( 3 ) ).
     expected = VALUE #( ( 0 ) ( 3 ) ).
-    actual = z_humaneval_068=>pluck( input ).
+    actual = z_humaneval_068=>pluck( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -96,7 +96,7 @@ CLASS ltcl_test_pluck IMPLEMENTATION.
 
     input = VALUE #( ( 5 ) ( 4 ) ( 8 ) ( 4 ) ( 8 ) ).
     expected = VALUE #( ( 4 ) ( 1 ) ).
-    actual = z_humaneval_068=>pluck( input ).
+    actual = z_humaneval_068=>pluck( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -111,7 +111,7 @@ CLASS ltcl_test_pluck IMPLEMENTATION.
 
     input = VALUE #( ( 7 ) ( 6 ) ( 7 ) ( 1 ) ).
     expected = VALUE #( ( 6 ) ( 1 ) ).
-    actual = z_humaneval_068=>pluck( input ).
+    actual = z_humaneval_068=>pluck( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -126,7 +126,7 @@ CLASS ltcl_test_pluck IMPLEMENTATION.
 
     input = VALUE #( ( 7 ) ( 9 ) ( 7 ) ( 1 ) ).
     expected = VALUE #( ).
-    actual = z_humaneval_068=>pluck( input ).
+    actual = z_humaneval_068=>pluck( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual

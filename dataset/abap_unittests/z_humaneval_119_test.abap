@@ -28,7 +28,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND '()(' TO input.
     APPEND ')' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'Yes' ).
   ENDMETHOD.
 
@@ -39,7 +39,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND ')' TO input.
     APPEND ')' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'No' ).
   ENDMETHOD.
 
@@ -50,7 +50,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND '(()(())' TO input.
     APPEND '())())' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'No' ).
   ENDMETHOD.
 
@@ -61,7 +61,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND ')())' TO input.
     APPEND '(()()(' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'Yes' ).
   ENDMETHOD.
 
@@ -72,7 +72,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND '(())))' TO input.
     APPEND '(()())((' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'Yes' ).
   ENDMETHOD.
 
@@ -83,7 +83,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND '()' TO input.
     APPEND '())' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'No' ).
   ENDMETHOD.
 
@@ -94,7 +94,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND '(()(' TO input.
     APPEND '()))()' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'Yes' ).
   ENDMETHOD.
 
@@ -105,7 +105,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND '((((' TO input.
     APPEND '((())' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'No' ).
   ENDMETHOD.
 
@@ -116,7 +116,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND ')(()' TO input.
     APPEND '(()(' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'No' ).
   ENDMETHOD.
 
@@ -127,7 +127,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND ')(' TO input.
     APPEND ')(' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'No' ).
   ENDMETHOD.
 
@@ -138,7 +138,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND '(' TO input.
     APPEND ')' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'Yes' ).
   ENDMETHOD.
 
@@ -149,7 +149,7 @@ CLASS ltcl_test_match_parens IMPLEMENTATION.
     APPEND ')' TO input.
     APPEND '(' TO input.
 
-    result = z_humaneval_119=>match_parens( input ).
+    result = z_humaneval_119=>match_parens( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'Yes' ).
   ENDMETHOD.
 

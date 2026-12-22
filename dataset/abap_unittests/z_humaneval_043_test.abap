@@ -17,7 +17,7 @@ CLASS ltcl_test_pairs_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE STANDARD TABLE OF i.
     lt_input = VALUE #( ( 1 ) ( 3 ) ( 5 ) ( 0 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_043=>pairs_sum_to_zero( lt_input )
+      act = z_humaneval_043=>pairs_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -25,7 +25,7 @@ CLASS ltcl_test_pairs_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE STANDARD TABLE OF i.
     lt_input = VALUE #( ( 1 ) ( 3 ) ( -2 ) ( 1 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_043=>pairs_sum_to_zero( lt_input )
+      act = z_humaneval_043=>pairs_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -33,7 +33,7 @@ CLASS ltcl_test_pairs_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE STANDARD TABLE OF i.
     lt_input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 7 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_043=>pairs_sum_to_zero( lt_input )
+      act = z_humaneval_043=>pairs_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -41,7 +41,7 @@ CLASS ltcl_test_pairs_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE STANDARD TABLE OF i.
     lt_input = VALUE #( ( 2 ) ( 4 ) ( -5 ) ( 3 ) ( 5 ) ( 7 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_043=>pairs_sum_to_zero( lt_input )
+      act = z_humaneval_043=>pairs_sum_to_zero( CONV #( lt_input ) )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -49,7 +49,7 @@ CLASS ltcl_test_pairs_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE STANDARD TABLE OF i.
     lt_input = VALUE #( ( 1 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_043=>pairs_sum_to_zero( lt_input )
+      act = z_humaneval_043=>pairs_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -57,7 +57,7 @@ CLASS ltcl_test_pairs_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE STANDARD TABLE OF i.
     lt_input = VALUE #( ( -3 ) ( 9 ) ( -1 ) ( 3 ) ( 2 ) ( 30 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_043=>pairs_sum_to_zero( lt_input )
+      act = z_humaneval_043=>pairs_sum_to_zero( CONV #( lt_input ) )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -65,7 +65,7 @@ CLASS ltcl_test_pairs_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE STANDARD TABLE OF i.
     lt_input = VALUE #( ( -3 ) ( 9 ) ( -1 ) ( 3 ) ( 2 ) ( 31 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_043=>pairs_sum_to_zero( lt_input )
+      act = z_humaneval_043=>pairs_sum_to_zero( CONV #( lt_input ) )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -73,7 +73,7 @@ CLASS ltcl_test_pairs_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE STANDARD TABLE OF i.
     lt_input = VALUE #( ( -3 ) ( 9 ) ( -1 ) ( 4 ) ( 2 ) ( 30 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_043=>pairs_sum_to_zero( lt_input )
+      act = z_humaneval_043=>pairs_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -81,7 +81,7 @@ CLASS ltcl_test_pairs_sum_to_zero IMPLEMENTATION.
     DATA: lt_input TYPE STANDARD TABLE OF i.
     lt_input = VALUE #( ( -3 ) ( 9 ) ( -1 ) ( 4 ) ( 2 ) ( 31 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_043=>pairs_sum_to_zero( lt_input )
+      act = z_humaneval_043=>pairs_sum_to_zero( CONV #( lt_input ) )
       exp = abap_false ).
   ENDMETHOD.
 ENDCLASS.

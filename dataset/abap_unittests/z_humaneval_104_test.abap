@@ -19,7 +19,7 @@ CLASS ltcl_test_unique_digits IMPLEMENTATION.
 
     lt_expected = VALUE #( ( 1 ) ( 15 ) ( 33 ) ).
 
-    lt_actual = z_humaneval_104=>unique_digits( VALUE #( ( 15 ) ( 33 ) ( 1422 ) ( 1 ) ) ).
+    lt_actual = z_humaneval_104=>unique_digits( CONV #( VALUE int4_table( ( 15 ) ( 33 ) ( 1422 ) ( 1 ) ) ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_actual
@@ -32,7 +32,7 @@ CLASS ltcl_test_unique_digits IMPLEMENTATION.
 
     CLEAR lt_expected.
 
-    lt_actual = z_humaneval_104=>unique_digits( VALUE #( ( 152 ) ( 323 ) ( 1422 ) ( 10 ) ) ).
+    lt_actual = z_humaneval_104=>unique_digits( CONV #( VALUE int4_table( ( 152 ) ( 323 ) ( 1422 ) ( 10 ) ) ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_actual
@@ -45,7 +45,7 @@ CLASS ltcl_test_unique_digits IMPLEMENTATION.
 
     lt_expected = VALUE #( ( 111 ) ( 151 ) ).
 
-    lt_actual = z_humaneval_104=>unique_digits( VALUE #( ( 12345 ) ( 2033 ) ( 111 ) ( 151 ) ) ).
+    lt_actual = z_humaneval_104=>unique_digits( CONV #( VALUE int4_table( ( 12345 ) ( 2033 ) ( 111 ) ( 151 ) ) ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_actual
@@ -58,7 +58,7 @@ CLASS ltcl_test_unique_digits IMPLEMENTATION.
 
     lt_expected = VALUE #( ( 31 ) ( 135 ) ).
 
-    lt_actual = z_humaneval_104=>unique_digits( VALUE #( ( 135 ) ( 103 ) ( 31 ) ) ).
+    lt_actual = z_humaneval_104=>unique_digits( CONV #( VALUE int4_table( ( 135 ) ( 103 ) ( 31 ) ) ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_actual

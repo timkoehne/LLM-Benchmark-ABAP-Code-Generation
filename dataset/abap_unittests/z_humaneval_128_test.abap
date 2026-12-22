@@ -22,7 +22,7 @@ CLASS ltcl_test_prod_signs IMPLEMENTATION.
           result TYPE int4.
 
     arr = VALUE #( ( 1 ) ( 2 ) ( 2 ) ( -4 ) ).
-    result = z_humaneval_128=>prod_signs( arr ).
+    result = z_humaneval_128=>prod_signs( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -9 ).
   ENDMETHOD.
 
@@ -31,7 +31,7 @@ CLASS ltcl_test_prod_signs IMPLEMENTATION.
           result TYPE int4.
 
     arr = VALUE #( ( 0 ) ( 1 ) ).
-    result = z_humaneval_128=>prod_signs( arr ).
+    result = z_humaneval_128=>prod_signs( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -40,7 +40,7 @@ CLASS ltcl_test_prod_signs IMPLEMENTATION.
           result TYPE int4.
 
     arr = VALUE #( ( 1 ) ( 1 ) ( 1 ) ( 2 ) ( 3 ) ( -1 ) ( 1 ) ).
-    result = z_humaneval_128=>prod_signs( arr ).
+    result = z_humaneval_128=>prod_signs( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -10 ).
   ENDMETHOD.
 
@@ -49,7 +49,7 @@ CLASS ltcl_test_prod_signs IMPLEMENTATION.
           result TYPE int4.
 
     CLEAR arr.
-    result = z_humaneval_128=>prod_signs( arr ).
+    result = z_humaneval_128=>prod_signs( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -58,7 +58,7 @@ CLASS ltcl_test_prod_signs IMPLEMENTATION.
           result TYPE int4.
 
     arr = VALUE #( ( 2 ) ( 4 ) ( 1 ) ( 2 ) ( -1 ) ( -1 ) ( 9 ) ).
-    result = z_humaneval_128=>prod_signs( arr ).
+    result = z_humaneval_128=>prod_signs( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 20 ).
   ENDMETHOD.
 
@@ -67,7 +67,7 @@ CLASS ltcl_test_prod_signs IMPLEMENTATION.
           result TYPE int4.
 
     arr = VALUE #( ( -1 ) ( 1 ) ( -1 ) ( 1 ) ).
-    result = z_humaneval_128=>prod_signs( arr ).
+    result = z_humaneval_128=>prod_signs( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 4 ).
   ENDMETHOD.
 
@@ -76,7 +76,7 @@ CLASS ltcl_test_prod_signs IMPLEMENTATION.
           result TYPE int4.
 
     arr = VALUE #( ( -1 ) ( 1 ) ( 1 ) ( 1 ) ).
-    result = z_humaneval_128=>prod_signs( arr ).
+    result = z_humaneval_128=>prod_signs( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = -4 ).
   ENDMETHOD.
 
@@ -85,7 +85,7 @@ CLASS ltcl_test_prod_signs IMPLEMENTATION.
           result TYPE int4.
 
     arr = VALUE #( ( -1 ) ( 1 ) ( 1 ) ( 0 ) ).
-    result = z_humaneval_128=>prod_signs( arr ).
+    result = z_humaneval_128=>prod_signs( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 

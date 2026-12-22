@@ -28,7 +28,7 @@ CLASS ltcl_test_check_dict_case IMPLEMENTATION.
     lt_dict = VALUE #( ( key = 'p' value = 'pineapple' )
                        ( key = 'b' value = 'banana' ) ).
 
-    lv_result = z_humaneval_095=>check_dict_case( lt_dict ).
+    lv_result = z_humaneval_095=>check_dict_case( CONV #( lt_dict ) ).
 
     cl_abap_unit_assert=>assert_true( act = lv_result ).
   ENDMETHOD.
@@ -41,7 +41,7 @@ CLASS ltcl_test_check_dict_case IMPLEMENTATION.
                        ( key = 'A' value = 'banana' )
                        ( key = 'B' value = 'banana' ) ).
 
-    lv_result = z_humaneval_095=>check_dict_case( lt_dict ).
+    lv_result = z_humaneval_095=>check_dict_case( CONV #( lt_dict ) ).
 
     cl_abap_unit_assert=>assert_false( act = lv_result ).
   ENDMETHOD.
@@ -54,7 +54,7 @@ CLASS ltcl_test_check_dict_case IMPLEMENTATION.
                        ( key = '5' value = 'banana' )
                        ( key = 'a' value = 'apple' ) ).
 
-    lv_result = z_humaneval_095=>check_dict_case( lt_dict ).
+    lv_result = z_humaneval_095=>check_dict_case( CONV #( lt_dict ) ).
 
     cl_abap_unit_assert=>assert_false( act = lv_result ).
   ENDMETHOD.
@@ -67,7 +67,7 @@ CLASS ltcl_test_check_dict_case IMPLEMENTATION.
                        ( key = 'Age' value = '36' )
                        ( key = 'City' value = 'Houston' ) ).
 
-    lv_result = z_humaneval_095=>check_dict_case( lt_dict ).
+    lv_result = z_humaneval_095=>check_dict_case( CONV #( lt_dict ) ).
 
     cl_abap_unit_assert=>assert_false( act = lv_result ).
   ENDMETHOD.
@@ -79,7 +79,7 @@ CLASS ltcl_test_check_dict_case IMPLEMENTATION.
     lt_dict = VALUE #( ( key = 'STATE' value = 'NC' )
                        ( key = 'ZIP' value = '12345' ) ).
 
-    lv_result = z_humaneval_095=>check_dict_case( lt_dict ).
+    lv_result = z_humaneval_095=>check_dict_case( CONV #( lt_dict ) ).
 
     cl_abap_unit_assert=>assert_true( act = lv_result ).
   ENDMETHOD.
@@ -91,7 +91,7 @@ CLASS ltcl_test_check_dict_case IMPLEMENTATION.
     lt_dict = VALUE #( ( key = 'fruit' value = 'Orange' )
                        ( key = 'taste' value = 'Sweet' ) ).
 
-    lv_result = z_humaneval_095=>check_dict_case( lt_dict ).
+    lv_result = z_humaneval_095=>check_dict_case( CONV #( lt_dict ) ).
 
     cl_abap_unit_assert=>assert_true( act = lv_result ).
   ENDMETHOD.
@@ -100,7 +100,7 @@ CLASS ltcl_test_check_dict_case IMPLEMENTATION.
     DATA: lt_dict   TYPE tt_dict,
           lv_result TYPE abap_bool.
 
-    lv_result = z_humaneval_095=>check_dict_case( lt_dict ).
+    lv_result = z_humaneval_095=>check_dict_case( CONV #( lt_dict ) ).
 
     cl_abap_unit_assert=>assert_false( act = lv_result ).
   ENDMETHOD.

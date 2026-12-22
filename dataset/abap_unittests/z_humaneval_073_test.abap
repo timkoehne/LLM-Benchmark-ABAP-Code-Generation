@@ -15,7 +15,7 @@ CLASS ltcl_test_smallest_change IMPLEMENTATION.
     DATA: arr    TYPE TABLE OF i,
           result TYPE i.
     arr = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 5 ) ( 4 ) ( 7 ) ( 9 ) ( 6 ) ).
-    result = z_humaneval_073=>smallest_change( arr ).
+    result = z_humaneval_073=>smallest_change( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 4 ).
   ENDMETHOD.
 
@@ -23,7 +23,7 @@ CLASS ltcl_test_smallest_change IMPLEMENTATION.
     DATA: arr    TYPE TABLE OF i,
           result TYPE i.
     arr = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 3 ) ( 2 ) ( 2 ) ).
-    result = z_humaneval_073=>smallest_change( arr ).
+    result = z_humaneval_073=>smallest_change( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 1 ).
   ENDMETHOD.
 
@@ -31,7 +31,7 @@ CLASS ltcl_test_smallest_change IMPLEMENTATION.
     DATA: arr    TYPE TABLE OF i,
           result TYPE i.
     arr = VALUE #( ( 1 ) ( 4 ) ( 2 ) ).
-    result = z_humaneval_073=>smallest_change( arr ).
+    result = z_humaneval_073=>smallest_change( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 1 ).
   ENDMETHOD.
 
@@ -39,7 +39,7 @@ CLASS ltcl_test_smallest_change IMPLEMENTATION.
     DATA: arr    TYPE TABLE OF i,
           result TYPE i.
     arr = VALUE #( ( 1 ) ( 4 ) ( 4 ) ( 2 ) ).
-    result = z_humaneval_073=>smallest_change( arr ).
+    result = z_humaneval_073=>smallest_change( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 1 ).
   ENDMETHOD.
 
@@ -47,7 +47,7 @@ CLASS ltcl_test_smallest_change IMPLEMENTATION.
     DATA: arr    TYPE TABLE OF i,
           result TYPE i.
     arr = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 2 ) ( 1 ) ).
-    result = z_humaneval_073=>smallest_change( arr ).
+    result = z_humaneval_073=>smallest_change( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -55,7 +55,7 @@ CLASS ltcl_test_smallest_change IMPLEMENTATION.
     DATA: arr    TYPE TABLE OF i,
           result TYPE i.
     arr = VALUE #( ( 3 ) ( 1 ) ( 1 ) ( 3 ) ).
-    result = z_humaneval_073=>smallest_change( arr ).
+    result = z_humaneval_073=>smallest_change( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -63,7 +63,7 @@ CLASS ltcl_test_smallest_change IMPLEMENTATION.
     DATA: arr    TYPE TABLE OF i,
           result TYPE i.
     arr = VALUE #( ( 1 ) ).
-    result = z_humaneval_073=>smallest_change( arr ).
+    result = z_humaneval_073=>smallest_change( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -71,7 +71,7 @@ CLASS ltcl_test_smallest_change IMPLEMENTATION.
     DATA: arr    TYPE TABLE OF i,
           result TYPE i.
     arr = VALUE #( ( 0 ) ( 1 ) ).
-    result = z_humaneval_073=>smallest_change( arr ).
+    result = z_humaneval_073=>smallest_change( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 1 ).
   ENDMETHOD.
 ENDCLASS.

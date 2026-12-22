@@ -15,7 +15,7 @@ CLASS ltcl_test_monotonic IMPLEMENTATION.
     DATA: input TYPE int4_table.
     input = VALUE #( ( 1 ) ( 2 ) ( 4 ) ( 10 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_057=>monotonic( input )
+      act = z_humaneval_057=>monotonic( CONV #( input ) )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -23,7 +23,7 @@ CLASS ltcl_test_monotonic IMPLEMENTATION.
     DATA: input TYPE int4_table.
     input = VALUE #( ( 1 ) ( 2 ) ( 4 ) ( 20 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_057=>monotonic( input )
+      act = z_humaneval_057=>monotonic( CONV #( input ) )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -31,7 +31,7 @@ CLASS ltcl_test_monotonic IMPLEMENTATION.
     DATA: input TYPE int4_table.
     input = VALUE #( ( 1 ) ( 20 ) ( 4 ) ( 10 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_057=>monotonic( input )
+      act = z_humaneval_057=>monotonic( CONV #( input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -39,7 +39,7 @@ CLASS ltcl_test_monotonic IMPLEMENTATION.
     DATA: input TYPE int4_table.
     input = VALUE #( ( 4 ) ( 1 ) ( 0 ) ( -10 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_057=>monotonic( input )
+      act = z_humaneval_057=>monotonic( CONV #( input ) )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -47,7 +47,7 @@ CLASS ltcl_test_monotonic IMPLEMENTATION.
     DATA: input TYPE int4_table.
     input = VALUE #( ( 4 ) ( 1 ) ( 1 ) ( 0 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_057=>monotonic( input )
+      act = z_humaneval_057=>monotonic( CONV #( input ) )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -55,7 +55,7 @@ CLASS ltcl_test_monotonic IMPLEMENTATION.
     DATA: input TYPE int4_table.
     input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 2 ) ( 5 ) ( 60 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_057=>monotonic( input )
+      act = z_humaneval_057=>monotonic( CONV #( input ) )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -63,7 +63,7 @@ CLASS ltcl_test_monotonic IMPLEMENTATION.
     DATA: input TYPE int4_table.
     input = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 5 ) ( 60 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_057=>monotonic( input )
+      act = z_humaneval_057=>monotonic( CONV #( input ) )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -71,7 +71,7 @@ CLASS ltcl_test_monotonic IMPLEMENTATION.
     DATA: input TYPE int4_table.
     input = VALUE #( ( 9 ) ( 9 ) ( 9 ) ( 9 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_057=>monotonic( input )
+      act = z_humaneval_057=>monotonic( CONV #( input ) )
       exp = abap_true ).
   ENDMETHOD.
 ENDCLASS.

@@ -24,7 +24,7 @@ CLASS ltcl_test_intersection IMPLEMENTATION.
 
     interval1 = VALUE #( ( 1 ) ( 2 ) ).
     interval2 = VALUE #( ( 2 ) ( 3 ) ).
-    result = z_humaneval_127=>intersection( interval1 = interval1 interval2 = interval2 ).
+    result = z_humaneval_127=>intersection( interval1 = CONV #( interval1 ) interval2 = CONV #( interval2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'NO' ).
   ENDMETHOD.
 
@@ -35,7 +35,7 @@ CLASS ltcl_test_intersection IMPLEMENTATION.
 
     interval1 = VALUE #( ( -1 ) ( 1 ) ).
     interval2 = VALUE #( ( 0 ) ( 4 ) ).
-    result = z_humaneval_127=>intersection( interval1 = interval1 interval2 = interval2 ).
+    result = z_humaneval_127=>intersection( interval1 = CONV #( interval1 ) interval2 = CONV #( interval2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'NO' ).
   ENDMETHOD.
 
@@ -46,7 +46,7 @@ CLASS ltcl_test_intersection IMPLEMENTATION.
 
     interval1 = VALUE #( ( -3 ) ( -1 ) ).
     interval2 = VALUE #( ( -5 ) ( 5 ) ).
-    result = z_humaneval_127=>intersection( interval1 = interval1 interval2 = interval2 ).
+    result = z_humaneval_127=>intersection( interval1 = CONV #( interval1 ) interval2 = CONV #( interval2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'YES' ).
   ENDMETHOD.
 
@@ -57,7 +57,7 @@ CLASS ltcl_test_intersection IMPLEMENTATION.
 
     interval1 = VALUE #( ( -2 ) ( 2 ) ).
     interval2 = VALUE #( ( -4 ) ( 0 ) ).
-    result = z_humaneval_127=>intersection( interval1 = interval1 interval2 = interval2 ).
+    result = z_humaneval_127=>intersection( interval1 = CONV #( interval1 ) interval2 = CONV #( interval2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'YES' ).
   ENDMETHOD.
 
@@ -68,7 +68,7 @@ CLASS ltcl_test_intersection IMPLEMENTATION.
 
     interval1 = VALUE #( ( -11 ) ( 2 ) ).
     interval2 = VALUE #( ( -1 ) ( -1 ) ).
-    result = z_humaneval_127=>intersection( interval1 = interval1 interval2 = interval2 ).
+    result = z_humaneval_127=>intersection( interval1 = CONV #( interval1 ) interval2 = CONV #( interval2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'NO' ).
   ENDMETHOD.
 
@@ -79,7 +79,7 @@ CLASS ltcl_test_intersection IMPLEMENTATION.
 
     interval1 = VALUE #( ( 1 ) ( 2 ) ).
     interval2 = VALUE #( ( 3 ) ( 5 ) ).
-    result = z_humaneval_127=>intersection( interval1 = interval1 interval2 = interval2 ).
+    result = z_humaneval_127=>intersection( interval1 = CONV #( interval1 ) interval2 = CONV #( interval2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'NO' ).
   ENDMETHOD.
 
@@ -90,7 +90,7 @@ CLASS ltcl_test_intersection IMPLEMENTATION.
 
     interval1 = VALUE #( ( 1 ) ( 2 ) ).
     interval2 = VALUE #( ( 1 ) ( 2 ) ).
-    result = z_humaneval_127=>intersection( interval1 = interval1 interval2 = interval2 ).
+    result = z_humaneval_127=>intersection( interval1 = CONV #( interval1 ) interval2 = CONV #( interval2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'NO' ).
   ENDMETHOD.
 
@@ -101,7 +101,7 @@ CLASS ltcl_test_intersection IMPLEMENTATION.
 
     interval1 = VALUE #( ( -2 ) ( -2 ) ).
     interval2 = VALUE #( ( -3 ) ( -2 ) ).
-    result = z_humaneval_127=>intersection( interval1 = interval1 interval2 = interval2 ).
+    result = z_humaneval_127=>intersection( interval1 = CONV #( interval1 ) interval2 = CONV #( interval2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 'NO' ).
   ENDMETHOD.
 

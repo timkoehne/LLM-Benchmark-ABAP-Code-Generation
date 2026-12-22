@@ -22,7 +22,7 @@ CLASS ltcl_test_odd_count IMPLEMENTATION.
     APPEND '1234567' TO input.
     APPEND 'the number of odd elements 4n the str4ng 4 of the 4nput.' TO expected.
 
-    actual = z_humaneval_113=>odd_count( input ).
+    actual = z_humaneval_113=>odd_count( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -41,7 +41,7 @@ CLASS ltcl_test_odd_count IMPLEMENTATION.
     APPEND 'the number of odd elements 1n the str1ng 1 of the 1nput.' TO expected.
     APPEND 'the number of odd elements 8n the str8ng 8 of the 8nput.' TO expected.
 
-    actual = z_humaneval_113=>odd_count( input ).
+    actual = z_humaneval_113=>odd_count( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -62,7 +62,7 @@ CLASS ltcl_test_odd_count IMPLEMENTATION.
     APPEND 'the number of odd elements 3n the str3ng 3 of the 3nput.' TO expected.
     APPEND 'the number of odd elements 2n the str2ng 2 of the 2nput.' TO expected.
 
-    actual = z_humaneval_113=>odd_count( input ).
+    actual = z_humaneval_113=>odd_count( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual

@@ -12,8 +12,12 @@ sent back to the model, which gets up to five attempts to fix it.
 > the missing `ZFS_DATA` table definition (`erp_005`), and two unit tests that
 > did not check the result properly (`34`, `35`). Ten unit tests passed a table
 > of one-field structures where the prompt describes a plain list (`0`, `4`,
-> `20`, `21`, `22`, `32`, `81`, `104`, `108`, `133`); they now pass the values
-> directly, so any plain table type works. It also fixes two pipeline
+> `20`, `21`, `22`, `32`, `81`, `104`, `108`, `133`); they now pass
+> plain lists. All 70 tests that pass a table convert it with `CONV #( )`, so
+> any table type for a plain list works (before, e.g. `WITH EMPTY KEY` was
+> rejected), and results compared directly are converted to a fixed type. Test
+> `20` allows two equal numbers, test `21` checks the number of rows, and
+> prompt `22` says that the values are strings. It also fixes two pipeline
 > bugs: the unit test call was rewritten with a greedy regex, which made 11
 > tasks unsolvable, and syntax-check warnings (e.g. "POSIX is deprecated")
 > counted as failures. The results in `data/` and `plots/`

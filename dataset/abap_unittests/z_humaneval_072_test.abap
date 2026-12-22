@@ -16,7 +16,7 @@ CLASS ltcl_test_will_it_fly IMPLEMENTATION.
     DATA: q TYPE int4_table.
     q = VALUE #( ( 3 ) ( 2 ) ( 3 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_072=>will_it_fly( q = q w = 9 )
+      act = z_humaneval_072=>will_it_fly( q = CONV #( q ) w = 9 )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -24,7 +24,7 @@ CLASS ltcl_test_will_it_fly IMPLEMENTATION.
     DATA: q TYPE int4_table.
     q = VALUE #( ( 1 ) ( 2 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_072=>will_it_fly( q = q w = 5 )
+      act = z_humaneval_072=>will_it_fly( q = CONV #( q ) w = 5 )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -32,7 +32,7 @@ CLASS ltcl_test_will_it_fly IMPLEMENTATION.
     DATA: q TYPE int4_table.
     q = VALUE #( ( 3 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_072=>will_it_fly( q = q w = 5 )
+      act = z_humaneval_072=>will_it_fly( q = CONV #( q ) w = 5 )
       exp = abap_true ).
   ENDMETHOD.
 
@@ -40,7 +40,7 @@ CLASS ltcl_test_will_it_fly IMPLEMENTATION.
     DATA: q TYPE int4_table.
     q = VALUE #( ( 3 ) ( 2 ) ( 3 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_072=>will_it_fly( q = q w = 1 )
+      act = z_humaneval_072=>will_it_fly( q = CONV #( q ) w = 1 )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -48,7 +48,7 @@ CLASS ltcl_test_will_it_fly IMPLEMENTATION.
     DATA: q TYPE int4_table.
     q = VALUE #( ( 1 ) ( 2 ) ( 3 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_072=>will_it_fly( q = q w = 6 )
+      act = z_humaneval_072=>will_it_fly( q = CONV #( q ) w = 6 )
       exp = abap_false ).
   ENDMETHOD.
 
@@ -56,7 +56,7 @@ CLASS ltcl_test_will_it_fly IMPLEMENTATION.
     DATA: q TYPE int4_table.
     q = VALUE #( ( 5 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_072=>will_it_fly( q = q w = 5 )
+      act = z_humaneval_072=>will_it_fly( q = CONV #( q ) w = 5 )
       exp = abap_true ).
   ENDMETHOD.
 

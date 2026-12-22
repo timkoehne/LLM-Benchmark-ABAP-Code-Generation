@@ -14,7 +14,7 @@ CLASS ltcl_test_intersperse IMPLEMENTATION.
           expected TYPE int4_table,
           actual   TYPE int4_table.
 
-    actual = z_humaneval_005=>intersperse( numbers = input delimeter = 7 ).
+    actual = z_humaneval_005=>intersperse( numbers = CONV #( input ) delimeter = 7 ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -30,7 +30,7 @@ CLASS ltcl_test_intersperse IMPLEMENTATION.
     input = VALUE #( ( 5 ) ( 6 ) ( 3 ) ( 2 ) ).
     expected = VALUE #( ( 5 ) ( 8 ) ( 6 ) ( 8 ) ( 3 ) ( 8 ) ( 2 ) ).
 
-    actual = z_humaneval_005=>intersperse( numbers = input delimeter = 8 ).
+    actual = z_humaneval_005=>intersperse( numbers = CONV #( input ) delimeter = 8 ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -46,7 +46,7 @@ CLASS ltcl_test_intersperse IMPLEMENTATION.
     input = VALUE #( ( 2 ) ( 2 ) ( 2 ) ).
     expected = VALUE #( ( 2 ) ( 2 ) ( 2 ) ( 2 ) ( 2 ) ).
 
-    actual = z_humaneval_005=>intersperse( numbers = input delimeter = 2 ).
+    actual = z_humaneval_005=>intersperse( numbers = CONV #( input ) delimeter = 2 ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual

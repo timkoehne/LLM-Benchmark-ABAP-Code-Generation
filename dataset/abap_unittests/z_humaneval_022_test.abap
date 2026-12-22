@@ -10,7 +10,7 @@ CLASS ltcl_test_filter_integers IMPLEMENTATION.
     DATA: lt_expected TYPE int4_table,
           lt_result   TYPE int4_table.
 
-    lt_result = z_humaneval_022=>filter_integers( VALUE #( ) ).
+    lt_result = z_humaneval_022=>filter_integers( CONV #( VALUE string_table( ) ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_result
@@ -24,7 +24,7 @@ CLASS ltcl_test_filter_integers IMPLEMENTATION.
 
     lt_expected = VALUE #( ( 4 ) ( 9 ) ).
 
-    lt_result = z_humaneval_022=>filter_integers( VALUE #( ( `4` ) ( `{}` ) ( `[]` ) ( `23.2` ) ( `9` ) ( `adasd` ) ) ).
+    lt_result = z_humaneval_022=>filter_integers( CONV #( VALUE string_table( ( `4` ) ( `{}` ) ( `[]` ) ( `23.2` ) ( `9` ) ( `adasd` ) ) ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_result
@@ -38,7 +38,7 @@ CLASS ltcl_test_filter_integers IMPLEMENTATION.
 
     lt_expected = VALUE #( ( 3 ) ( 3 ) ( 3 ) ).
 
-    lt_result = z_humaneval_022=>filter_integers( VALUE #( ( `3` ) ( `c` ) ( `3` ) ( `3` ) ( `a` ) ( `b` ) ) ).
+    lt_result = z_humaneval_022=>filter_integers( CONV #( VALUE string_table( ( `3` ) ( `c` ) ( `3` ) ( `3` ) ( `a` ) ( `b` ) ) ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lt_result

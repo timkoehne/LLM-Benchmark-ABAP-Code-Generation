@@ -19,7 +19,7 @@ CLASS ltcl_test_move_one_ball IMPLEMENTATION.
           result TYPE abap_bool.
 
     arr = VALUE #( ( 3 ) ( 4 ) ( 5 ) ( 1 ) ( 2 ) ).
-    result = z_humaneval_109=>move_one_ball( arr ).
+    result = z_humaneval_109=>move_one_ball( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = abap_true ).
   ENDMETHOD.
 
@@ -28,7 +28,7 @@ CLASS ltcl_test_move_one_ball IMPLEMENTATION.
           result TYPE abap_bool.
 
     arr = VALUE #( ( 3 ) ( 5 ) ( 10 ) ( 1 ) ( 2 ) ).
-    result = z_humaneval_109=>move_one_ball( arr ).
+    result = z_humaneval_109=>move_one_ball( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = abap_true ).
   ENDMETHOD.
 
@@ -37,7 +37,7 @@ CLASS ltcl_test_move_one_ball IMPLEMENTATION.
           result TYPE abap_bool.
 
     arr = VALUE #( ( 4 ) ( 3 ) ( 1 ) ( 2 ) ).
-    result = z_humaneval_109=>move_one_ball( arr ).
+    result = z_humaneval_109=>move_one_ball( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = abap_false ).
   ENDMETHOD.
 
@@ -46,7 +46,7 @@ CLASS ltcl_test_move_one_ball IMPLEMENTATION.
           result TYPE abap_bool.
 
     arr = VALUE #( ( 3 ) ( 5 ) ( 4 ) ( 1 ) ( 2 ) ).
-    result = z_humaneval_109=>move_one_ball( arr ).
+    result = z_humaneval_109=>move_one_ball( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = abap_false ).
   ENDMETHOD.
 
@@ -54,7 +54,7 @@ CLASS ltcl_test_move_one_ball IMPLEMENTATION.
     DATA: arr    TYPE int4_table,
           result TYPE abap_bool.
 
-    result = z_humaneval_109=>move_one_ball( arr ).
+    result = z_humaneval_109=>move_one_ball( CONV #( arr ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = abap_true ).
   ENDMETHOD.
 

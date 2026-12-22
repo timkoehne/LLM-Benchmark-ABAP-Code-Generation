@@ -24,7 +24,7 @@ CLASS ltcl_test_max_fill IMPLEMENTATION.
     APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 1 ) ( 0 ) ( 0 ) ) ) TO grid.
     APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
 
-    DATA(result) = z_humaneval_115=>max_fill( grid = grid capacity = 1 ).
+    DATA(result) = z_humaneval_115=>max_fill( grid = CONV #( grid ) capacity = 1 ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 6 ).
   ENDMETHOD.
 
@@ -36,7 +36,7 @@ CLASS ltcl_test_max_fill IMPLEMENTATION.
     APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
     APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
 
-    DATA(result) = z_humaneval_115=>max_fill( grid = grid capacity = 2 ).
+    DATA(result) = z_humaneval_115=>max_fill( grid = CONV #( grid ) capacity = 2 ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 5 ).
   ENDMETHOD.
 
@@ -46,7 +46,7 @@ CLASS ltcl_test_max_fill IMPLEMENTATION.
     APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 0 ) ( 0 ) ) ) TO grid.
     APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 0 ) ( 0 ) ) ) TO grid.
 
-    DATA(result) = z_humaneval_115=>max_fill( grid = grid capacity = 5 ).
+    DATA(result) = z_humaneval_115=>max_fill( grid = CONV #( grid ) capacity = 5 ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
   ENDMETHOD.
 
@@ -56,7 +56,7 @@ CLASS ltcl_test_max_fill IMPLEMENTATION.
     APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
     APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
 
-    DATA(result) = z_humaneval_115=>max_fill( grid = grid capacity = 2 ).
+    DATA(result) = z_humaneval_115=>max_fill( grid = CONV #( grid ) capacity = 2 ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 4 ).
   ENDMETHOD.
 
@@ -66,7 +66,7 @@ CLASS ltcl_test_max_fill IMPLEMENTATION.
     APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
     APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
 
-    DATA(result) = z_humaneval_115=>max_fill( grid = grid capacity = 9 ).
+    DATA(result) = z_humaneval_115=>max_fill( grid = CONV #( grid ) capacity = 9 ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 2 ).
   ENDMETHOD.
 ENDCLASS.

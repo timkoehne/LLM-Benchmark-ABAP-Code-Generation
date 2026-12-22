@@ -22,7 +22,7 @@ CLASS ltcl_test_strongest_extension IMPLEMENTATION.
     DATA: extensions TYPE string_table.
     extensions = VALUE #( ( |tEN| ) ( |niNE| ) ( |eIGHt8OKe| ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_153=>strongest_extension( class_name = 'Watashi' extensions = extensions )
+      act = z_humaneval_153=>strongest_extension( class_name = 'Watashi' extensions = CONV #( extensions ) )
       exp = 'Watashi.eIGHt8OKe' ).
   ENDMETHOD.
 
@@ -30,7 +30,7 @@ CLASS ltcl_test_strongest_extension IMPLEMENTATION.
     DATA: extensions TYPE string_table.
     extensions = VALUE #( ( |nani| ) ( |NazeDa| ) ( |YEs.WeCaNe| ) ( |32145tggg| ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_153=>strongest_extension( class_name = 'Boku123' extensions = extensions )
+      act = z_humaneval_153=>strongest_extension( class_name = 'Boku123' extensions = CONV #( extensions ) )
       exp = 'Boku123.YEs.WeCaNe' ).
   ENDMETHOD.
 
@@ -38,7 +38,7 @@ CLASS ltcl_test_strongest_extension IMPLEMENTATION.
     DATA: extensions TYPE string_table.
     extensions = VALUE #( ( |t| ) ( |eMptY| ) ( |nothing| ) ( |zeR00| ) ( |NuLl__| ) ( |123NoooneB321| ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_153=>strongest_extension( class_name = '__YESIMHERE' extensions = extensions )
+      act = z_humaneval_153=>strongest_extension( class_name = '__YESIMHERE' extensions = CONV #( extensions ) )
       exp = '__YESIMHERE.NuLl__' ).
   ENDMETHOD.
 
@@ -46,7 +46,7 @@ CLASS ltcl_test_strongest_extension IMPLEMENTATION.
     DATA: extensions TYPE string_table.
     extensions = VALUE #( ( |Ta| ) ( |TAR| ) ( |t234An| ) ( |cosSo| ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_153=>strongest_extension( class_name = 'K' extensions = extensions )
+      act = z_humaneval_153=>strongest_extension( class_name = 'K' extensions = CONV #( extensions ) )
       exp = 'K.TAR' ).
   ENDMETHOD.
 
@@ -54,7 +54,7 @@ CLASS ltcl_test_strongest_extension IMPLEMENTATION.
     DATA: extensions TYPE string_table.
     extensions = VALUE #( ( |Tab| ) ( |123| ) ( |781345| ) ( |-_-| ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_153=>strongest_extension( class_name = '__HAHA' extensions = extensions )
+      act = z_humaneval_153=>strongest_extension( class_name = '__HAHA' extensions = CONV #( extensions ) )
       exp = '__HAHA.123' ).
   ENDMETHOD.
 
@@ -62,7 +62,7 @@ CLASS ltcl_test_strongest_extension IMPLEMENTATION.
     DATA: extensions TYPE string_table.
     extensions = VALUE #( ( |HhAas| ) ( |okIWILL123| ) ( |WorkOut| ) ( |Fails| ) ( |-_-| ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_153=>strongest_extension( class_name = 'YameRore' extensions = extensions )
+      act = z_humaneval_153=>strongest_extension( class_name = 'YameRore' extensions = CONV #( extensions ) )
       exp = 'YameRore.okIWILL123' ).
   ENDMETHOD.
 
@@ -70,7 +70,7 @@ CLASS ltcl_test_strongest_extension IMPLEMENTATION.
     DATA: extensions TYPE string_table.
     extensions = VALUE #( ( |Die| ) ( |NowW| ) ( |Wow| ) ( |WoW| ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_153=>strongest_extension( class_name = 'finNNalLLly' extensions = extensions )
+      act = z_humaneval_153=>strongest_extension( class_name = 'finNNalLLly' extensions = CONV #( extensions ) )
       exp = 'finNNalLLly.WoW' ).
   ENDMETHOD.
 
@@ -78,7 +78,7 @@ CLASS ltcl_test_strongest_extension IMPLEMENTATION.
     DATA: extensions TYPE string_table.
     extensions = VALUE #( ( |Bb| ) ( |91245| ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_153=>strongest_extension( class_name = '_' extensions = extensions )
+      act = z_humaneval_153=>strongest_extension( class_name = '_' extensions = CONV #( extensions ) )
       exp = '_.Bb' ).
   ENDMETHOD.
 
@@ -86,7 +86,7 @@ CLASS ltcl_test_strongest_extension IMPLEMENTATION.
     DATA: extensions TYPE string_table.
     extensions = VALUE #( ( |671235| ) ( |Bb| ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_153=>strongest_extension( class_name = 'Sp' extensions = extensions )
+      act = z_humaneval_153=>strongest_extension( class_name = 'Sp' extensions = CONV #( extensions ) )
       exp = 'Sp.671235' ).
   ENDMETHOD.
 

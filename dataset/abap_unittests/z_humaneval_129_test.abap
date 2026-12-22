@@ -35,7 +35,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 7 ) ( 8 ) ( 9 ) ) ) ).
     expected = VALUE #( ( 1 ) ( 2 ) ( 1 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 3 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 3 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -50,7 +50,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 7 ) ( 8 ) ( 2 ) ) ) ).
     expected = VALUE #( ( 1 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 1 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 1 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -66,7 +66,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 13 ) ( 14 ) ( 15 ) ( 16 ) ) ) ).
     expected = VALUE #( ( 1 ) ( 2 ) ( 1 ) ( 2 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 4 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 4 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -82,7 +82,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 8 ) ( 14 ) ( 9 ) ( 2 ) ) ) ).
     expected = VALUE #( ( 1 ) ( 10 ) ( 1 ) ( 10 ) ( 1 ) ( 10 ) ( 1 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 7 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 7 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -98,7 +98,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 3 ) ( 10 ) ( 11 ) ( 16 ) ) ) ).
     expected = VALUE #( ( 1 ) ( 7 ) ( 1 ) ( 7 ) ( 1 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 5 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 5 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -114,7 +114,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 12 ) ( 13 ) ( 10 ) ( 1 ) ) ) ).
     expected = VALUE #( ( 1 ) ( 6 ) ( 1 ) ( 6 ) ( 1 ) ( 6 ) ( 1 ) ( 6 ) ( 1 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 9 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 9 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -130,7 +130,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 11 ) ( 8 ) ( 7 ) ( 2 ) ) ) ).
     expected = VALUE #( ( 1 ) ( 6 ) ( 1 ) ( 6 ) ( 1 ) ( 6 ) ( 1 ) ( 6 ) ( 1 ) ( 6 ) ( 1 ) ( 6 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 12 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 12 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -145,7 +145,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 6 ) ( 8 ) ( 9 ) ) ) ).
     expected = VALUE #( ( 1 ) ( 3 ) ( 1 ) ( 3 ) ( 1 ) ( 3 ) ( 1 ) ( 3 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 8 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 8 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -160,7 +160,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 2 ) ( 7 ) ( 4 ) ) ) ).
     expected = VALUE #( ( 1 ) ( 5 ) ( 1 ) ( 5 ) ( 1 ) ( 5 ) ( 1 ) ( 5 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 8 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 8 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -174,7 +174,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 3 ) ( 4 ) ) ) ).
     expected = VALUE #( ( 1 ) ( 2 ) ( 1 ) ( 2 ) ( 1 ) ( 2 ) ( 1 ) ( 2 ) ( 1 ) ( 2 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 10 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 10 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
@@ -188,7 +188,7 @@ CLASS z_humaneval_129_test IMPLEMENTATION.
                     ( values = VALUE #( ( 3 ) ( 2 ) ) ) ).
     expected = VALUE #( ( 1 ) ( 3 ) ( 1 ) ( 3 ) ( 1 ) ( 3 ) ( 1 ) ( 3 ) ( 1 ) ( 3 ) ).
 
-    result = z_humaneval_129=>minpath( grid = grid k = 10 ).
+    result = z_humaneval_129=>minpath( grid = CONV #( grid ) k = 10 ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.

@@ -11,7 +11,7 @@ CLASS ltc_test_incr_list IMPLEMENTATION.
           expected TYPE TABLE OF i,
           result   TYPE TABLE OF i.
 
-    result = z_humaneval_042=>incr_list( input ).
+    result = z_humaneval_042=>incr_list( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
@@ -23,7 +23,7 @@ CLASS ltc_test_incr_list IMPLEMENTATION.
     input = VALUE #( ( 3 ) ( 2 ) ( 1 ) ).
     expected = VALUE #( ( 4 ) ( 3 ) ( 2 ) ).
 
-    result = z_humaneval_042=>incr_list( input ).
+    result = z_humaneval_042=>incr_list( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
@@ -35,7 +35,7 @@ CLASS ltc_test_incr_list IMPLEMENTATION.
     input = VALUE #( ( 5 ) ( 2 ) ( 5 ) ( 2 ) ( 3 ) ( 3 ) ( 9 ) ( 0 ) ( 123 ) ).
     expected = VALUE #( ( 6 ) ( 3 ) ( 6 ) ( 3 ) ( 4 ) ( 4 ) ( 10 ) ( 1 ) ( 124 ) ).
 
-    result = z_humaneval_042=>incr_list( input ).
+    result = z_humaneval_042=>incr_list( CONV #( input ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 ENDCLASS.

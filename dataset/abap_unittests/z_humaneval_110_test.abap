@@ -22,7 +22,7 @@ CLASS ltcl_test_exchange IMPLEMENTATION.
     lst1 = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ).
     lst2 = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ).
 
-    result = z_humaneval_110=>exchange( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_110=>exchange( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = 'YES' ).
   ENDMETHOD.
@@ -35,7 +35,7 @@ CLASS ltcl_test_exchange IMPLEMENTATION.
     lst1 = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ).
     lst2 = VALUE #( ( 1 ) ( 5 ) ( 3 ) ( 4 ) ).
 
-    result = z_humaneval_110=>exchange( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_110=>exchange( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = 'NO' ).
   ENDMETHOD.
@@ -48,7 +48,7 @@ CLASS ltcl_test_exchange IMPLEMENTATION.
     lst1 = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ).
     lst2 = VALUE #( ( 2 ) ( 1 ) ( 4 ) ( 3 ) ).
 
-    result = z_humaneval_110=>exchange( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_110=>exchange( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = 'YES' ).
   ENDMETHOD.
@@ -61,7 +61,7 @@ CLASS ltcl_test_exchange IMPLEMENTATION.
     lst1 = VALUE #( ( 5 ) ( 7 ) ( 3 ) ).
     lst2 = VALUE #( ( 2 ) ( 6 ) ( 4 ) ).
 
-    result = z_humaneval_110=>exchange( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_110=>exchange( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = 'YES' ).
   ENDMETHOD.
@@ -74,7 +74,7 @@ CLASS ltcl_test_exchange IMPLEMENTATION.
     lst1 = VALUE #( ( 5 ) ( 7 ) ( 3 ) ).
     lst2 = VALUE #( ( 2 ) ( 6 ) ( 3 ) ).
 
-    result = z_humaneval_110=>exchange( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_110=>exchange( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = 'NO' ).
   ENDMETHOD.
@@ -87,7 +87,7 @@ CLASS ltcl_test_exchange IMPLEMENTATION.
     lst1 = VALUE #( ( 3 ) ( 2 ) ( 6 ) ( 1 ) ( 8 ) ( 9 ) ).
     lst2 = VALUE #( ( 3 ) ( 5 ) ( 5 ) ( 1 ) ( 1 ) ( 1 ) ).
 
-    result = z_humaneval_110=>exchange( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_110=>exchange( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = 'NO' ).
   ENDMETHOD.
@@ -100,7 +100,7 @@ CLASS ltcl_test_exchange IMPLEMENTATION.
     lst1 = VALUE #( ( 100 ) ( 200 ) ).
     lst2 = VALUE #( ( 200 ) ( 200 ) ).
 
-    result = z_humaneval_110=>exchange( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_110=>exchange( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
 
     cl_abap_unit_assert=>assert_equals( act = result exp = 'YES' ).
   ENDMETHOD.

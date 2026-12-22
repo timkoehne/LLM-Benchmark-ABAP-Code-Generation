@@ -20,7 +20,7 @@ CLASS lcl_test_z_humaneval_122 IMPLEMENTATION.
 
     lt_arr = VALUE #( ( 1 ) ( -2 ) ( -3 ) ( 41 ) ( 57 ) ( 76 ) ( 87 ) ( 88 ) ( 99 ) ).
 
-    lv_result = z_humaneval_122=>add_elements( arr = lt_arr k = 3 ).
+    lv_result = z_humaneval_122=>add_elements( arr = CONV #( lt_arr ) k = 3 ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -34,7 +34,7 @@ CLASS lcl_test_z_humaneval_122 IMPLEMENTATION.
 
     lt_arr = VALUE #( ( 111 ) ( 121 ) ( 3 ) ( 4000 ) ( 5 ) ( 6 ) ).
 
-    lv_result = z_humaneval_122=>add_elements( arr = lt_arr k = 2 ).
+    lv_result = z_humaneval_122=>add_elements( arr = CONV #( lt_arr ) k = 2 ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -48,7 +48,7 @@ CLASS lcl_test_z_humaneval_122 IMPLEMENTATION.
 
     lt_arr = VALUE #( ( 11 ) ( 21 ) ( 3 ) ( 90 ) ( 5 ) ( 6 ) ( 7 ) ( 8 ) ( 9 ) ).
 
-    lv_result = z_humaneval_122=>add_elements( arr = lt_arr k = 4 ).
+    lv_result = z_humaneval_122=>add_elements( arr = CONV #( lt_arr ) k = 4 ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -62,7 +62,7 @@ CLASS lcl_test_z_humaneval_122 IMPLEMENTATION.
 
     lt_arr = VALUE #( ( 111 ) ( 21 ) ( 3 ) ( 4000 ) ( 5 ) ( 6 ) ( 7 ) ( 8 ) ( 9 ) ).
 
-    lv_result = z_humaneval_122=>add_elements( arr = lt_arr k = 4 ).
+    lv_result = z_humaneval_122=>add_elements( arr = CONV #( lt_arr ) k = 4 ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result
@@ -76,7 +76,7 @@ CLASS lcl_test_z_humaneval_122 IMPLEMENTATION.
 
     lt_arr = VALUE #( ( 1 ) ).
 
-    lv_result = z_humaneval_122=>add_elements( arr = lt_arr k = 1 ).
+    lv_result = z_humaneval_122=>add_elements( arr = CONV #( lt_arr ) k = 1 ).
 
     cl_abap_unit_assert=>assert_equals(
       act = lv_result

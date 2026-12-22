@@ -16,7 +16,7 @@ CLASS z_humaneval_012_test IMPLEMENTATION.
     DATA: lt_strings TYPE stringtab,
           result     TYPE string.
 
-    result = z_humaneval_012=>longest( lt_strings ).
+    result = z_humaneval_012=>longest( CONV #( lt_strings ) ).
     cl_aunit_assert=>assert_equals(
       act = result
       exp = ''
@@ -32,7 +32,7 @@ CLASS z_humaneval_012_test IMPLEMENTATION.
     APPEND 'y' TO lt_strings.
     APPEND 'z' TO lt_strings.
 
-    result = z_humaneval_012=>longest( lt_strings ).
+    result = z_humaneval_012=>longest( CONV #( lt_strings ) ).
     cl_aunit_assert=>assert_equals(
       act = result
       exp = 'x'
@@ -51,7 +51,7 @@ CLASS z_humaneval_012_test IMPLEMENTATION.
     APPEND 'kkkk' TO lt_strings.
     APPEND 'abc' TO lt_strings.
 
-    result = z_humaneval_012=>longest( lt_strings ).
+    result = z_humaneval_012=>longest( CONV #( lt_strings ) ).
     cl_aunit_assert=>assert_equals(
       act = result
       exp = 'zzzz'

@@ -19,49 +19,49 @@ CLASS ztc_humaneval_090 IMPLEMENTATION.
   METHOD test_case_1.
     DATA result TYPE REF TO i.
 
-    result = z_humaneval_090=>next_smallest( VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 5 ) ) ).
+    result = z_humaneval_090=>next_smallest( CONV #( VALUE int4_table( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 5 ) ) ) ).
     cl_abap_unit_assert=>assert_equals( act = result->* exp = 2 ).
   ENDMETHOD.
 
   METHOD test_case_2.
     DATA result TYPE REF TO i.
 
-    result = z_humaneval_090=>next_smallest( VALUE #( ( 5 ) ( 1 ) ( 4 ) ( 3 ) ( 2 ) ) ).
+    result = z_humaneval_090=>next_smallest( CONV #( VALUE int4_table( ( 5 ) ( 1 ) ( 4 ) ( 3 ) ( 2 ) ) ) ).
     cl_abap_unit_assert=>assert_equals( act = result->* exp = 2 ).
   ENDMETHOD.
 
   METHOD test_case_3.
     DATA result TYPE REF TO i.
 
-    result = z_humaneval_090=>next_smallest( VALUE #( ) ).
+    result = z_humaneval_090=>next_smallest( CONV #( VALUE int4_table( ) ) ).
     cl_abap_unit_assert=>assert_initial( result ).
   ENDMETHOD.
 
   METHOD test_case_4.
     DATA result TYPE REF TO i.
 
-    result = z_humaneval_090=>next_smallest( VALUE #( ( 1 ) ( 1 ) ) ).
+    result = z_humaneval_090=>next_smallest( CONV #( VALUE int4_table( ( 1 ) ( 1 ) ) ) ).
     cl_abap_unit_assert=>assert_initial( result ).
   ENDMETHOD.
 
   METHOD test_case_5.
     DATA result TYPE REF TO i.
 
-    result = z_humaneval_090=>next_smallest( VALUE #( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ( 0 ) ) ).
+    result = z_humaneval_090=>next_smallest( CONV #( VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ( 0 ) ) ) ).
     cl_abap_unit_assert=>assert_equals( act = result->* exp = 1 ).
   ENDMETHOD.
 
   METHOD test_case_6.
     DATA result TYPE REF TO i.
 
-    result = z_humaneval_090=>next_smallest( VALUE #( ( 1 ) ( 1 ) ) ).
+    result = z_humaneval_090=>next_smallest( CONV #( VALUE int4_table( ( 1 ) ( 1 ) ) ) ).
     cl_abap_unit_assert=>assert_initial( result ).
   ENDMETHOD.
 
   METHOD test_case_7.
     DATA result TYPE REF TO i.
 
-    result = z_humaneval_090=>next_smallest( VALUE #( ( -35 ) ( 34 ) ( 12 ) ( -45 ) ) ).
+    result = z_humaneval_090=>next_smallest( CONV #( VALUE int4_table( ( -35 ) ( 34 ) ( 12 ) ( -45 ) ) ) ).
     cl_abap_unit_assert=>assert_equals( act = result->* exp = -35 ).
   ENDMETHOD.
 

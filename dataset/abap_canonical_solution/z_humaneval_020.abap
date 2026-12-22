@@ -5,7 +5,7 @@ CLASS z_humaneval_020 DEFINITION
 
   PUBLIC SECTION.
     TYPES tt_numbers TYPE STANDARD TABLE OF f WITH DEFAULT KEY.
-    TYPES: tt_result TYPE SORTED TABLE OF f WITH UNIQUE KEY table_line.
+    TYPES: tt_result TYPE STANDARD TABLE OF f WITH EMPTY KEY.
 
     CLASS-METHODS: find_closest_elements
       IMPORTING
@@ -47,11 +47,11 @@ CLASS z_humaneval_020 IMPLEMENTATION.
     ENDLOOP.
 
     IF lv_first < lv_second.
-      INSERT lv_first INTO TABLE closest_pair.
-      INSERT lv_second INTO TABLE closest_pair.
+      APPEND lv_first TO closest_pair.
+      APPEND lv_second TO closest_pair.
     ELSE.
-      INSERT lv_second INTO TABLE closest_pair.
-      INSERT lv_first INTO TABLE closest_pair.
+      APPEND lv_second TO closest_pair.
+      APPEND lv_first TO closest_pair.
     ENDIF.
 
   ENDMETHOD.

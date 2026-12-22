@@ -14,7 +14,7 @@ ENDCLASS.
 CLASS lhc_test IMPLEMENTATION.
 
   METHOD test_concatenate_empty.
-    DATA(result) = z_humaneval_028=>concatenate( VALUE string_table( ) ).
+    DATA(result) = z_humaneval_028=>concatenate( CONV #( VALUE string_table( ) ) ).
     cl_aunit_assert=>assert_equals(
       act = result
       exp = '' ).
@@ -22,7 +22,7 @@ CLASS lhc_test IMPLEMENTATION.
 
   METHOD test_concatenate_three.
     DATA(result) = z_humaneval_028=>concatenate(
-      VALUE string_table( ( |x| ) ( |y| ) ( |z| ) ) ).
+      CONV #( VALUE string_table( ( |x| ) ( |y| ) ( |z| ) ) ) ).
     cl_aunit_assert=>assert_equals(
       act = result
       exp = 'xyz' ).
@@ -30,7 +30,7 @@ CLASS lhc_test IMPLEMENTATION.
 
   METHOD test_concatenate_five.
     DATA(result) = z_humaneval_028=>concatenate(
-      VALUE string_table( ( |x| ) ( |y| ) ( |z| ) ( |w| ) ( |k| ) ) ).
+      CONV #( VALUE string_table( ( |x| ) ( |y| ) ( |z| ) ( |w| ) ( |k| ) ) ) ).
     cl_aunit_assert=>assert_equals(
       act = result
       exp = 'xyzwk' ).

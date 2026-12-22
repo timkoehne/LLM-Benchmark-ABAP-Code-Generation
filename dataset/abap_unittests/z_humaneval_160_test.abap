@@ -20,7 +20,7 @@ CLASS ltcl_test_do_algebra IMPLEMENTATION.
     operator = VALUE #( ( `**` ) ( `*` ) ( `+` ) ).
     operand = VALUE #( ( 2 ) ( 3 ) ( 4 ) ( 5 ) ).
 
-    result = z_humaneval_160=>do_algebra( operator = operator operand = operand ).
+    result = z_humaneval_160=>do_algebra( operator = CONV #( operator ) operand = CONV #( operand ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = result
@@ -36,7 +36,7 @@ CLASS ltcl_test_do_algebra IMPLEMENTATION.
     operator = VALUE #( ( `+` ) ( `*` ) ( `-` ) ).
     operand = VALUE #( ( 2 ) ( 3 ) ( 4 ) ( 5 ) ).
 
-    result = z_humaneval_160=>do_algebra( operator = operator operand = operand ).
+    result = z_humaneval_160=>do_algebra( operator = CONV #( operator ) operand = CONV #( operand ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = result
@@ -52,7 +52,7 @@ CLASS ltcl_test_do_algebra IMPLEMENTATION.
     operator = VALUE #( ( `//` ) ( `*` ) ).
     operand = VALUE #( ( 7 ) ( 3 ) ( 4 ) ).
 
-    result = z_humaneval_160=>do_algebra( operator = operator operand = operand ).
+    result = z_humaneval_160=>do_algebra( operator = CONV #( operator ) operand = CONV #( operand ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = result

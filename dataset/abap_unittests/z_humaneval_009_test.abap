@@ -18,7 +18,7 @@ CLASS lhc_test IMPLEMENTATION.
 
     CLEAR: numbers, expected.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_009=>rolling_max( numbers )
+      act = CONV int4_table( z_humaneval_009=>rolling_max( CONV #( numbers ) ) )
       exp = expected ).
   ENDMETHOD.
 
@@ -29,7 +29,7 @@ CLASS lhc_test IMPLEMENTATION.
     numbers  = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ).
     expected = VALUE #( ( 1 ) ( 2 ) ( 3 ) ( 4 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_009=>rolling_max( numbers )
+      act = CONV int4_table( z_humaneval_009=>rolling_max( CONV #( numbers ) ) )
       exp = expected ).
   ENDMETHOD.
 
@@ -40,7 +40,7 @@ CLASS lhc_test IMPLEMENTATION.
     numbers  = VALUE #( ( 4 ) ( 3 ) ( 2 ) ( 1 ) ).
     expected = VALUE #( ( 4 ) ( 4 ) ( 4 ) ( 4 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_009=>rolling_max( numbers )
+      act = CONV int4_table( z_humaneval_009=>rolling_max( CONV #( numbers ) ) )
       exp = expected ).
   ENDMETHOD.
 
@@ -51,7 +51,7 @@ CLASS lhc_test IMPLEMENTATION.
     numbers  = VALUE #( ( 3 ) ( 2 ) ( 3 ) ( 100 ) ( 3 ) ).
     expected = VALUE #( ( 3 ) ( 3 ) ( 3 ) ( 100 ) ( 100 ) ).
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_009=>rolling_max( numbers )
+      act = CONV int4_table( z_humaneval_009=>rolling_max( CONV #( numbers ) ) )
       exp = expected ).
   ENDMETHOD.
 

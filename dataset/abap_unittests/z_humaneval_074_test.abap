@@ -18,7 +18,7 @@ CLASS ltcl_test_total_match IMPLEMENTATION.
           result   TYPE string_table,
           expected TYPE string_table.
 
-    result = z_humaneval_074=>total_match( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_074=>total_match( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
@@ -35,7 +35,7 @@ CLASS ltcl_test_total_match IMPLEMENTATION.
     APPEND 'hi' TO expected.
     APPEND 'hi' TO expected.
 
-    result = z_humaneval_074=>total_match( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_074=>total_match( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
@@ -54,7 +54,7 @@ CLASS ltcl_test_total_match IMPLEMENTATION.
     APPEND 'hi' TO expected.
     APPEND 'admin' TO expected.
 
-    result = z_humaneval_074=>total_match( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_074=>total_match( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
@@ -72,7 +72,7 @@ CLASS ltcl_test_total_match IMPLEMENTATION.
     APPEND '5' TO lst2.
     APPEND '4' TO expected.
 
-    result = z_humaneval_074=>total_match( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_074=>total_match( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
@@ -89,7 +89,7 @@ CLASS ltcl_test_total_match IMPLEMENTATION.
     APPEND 'hI' TO expected.
     APPEND 'Hi' TO expected.
 
-    result = z_humaneval_074=>total_match( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_074=>total_match( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
@@ -108,7 +108,7 @@ CLASS ltcl_test_total_match IMPLEMENTATION.
     APPEND 'hi' TO expected.
     APPEND 'hi' TO expected.
 
-    result = z_humaneval_074=>total_match( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_074=>total_match( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
@@ -126,7 +126,7 @@ CLASS ltcl_test_total_match IMPLEMENTATION.
     APPEND 'hi' TO expected.
     APPEND 'admin' TO expected.
 
-    result = z_humaneval_074=>total_match( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_074=>total_match( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
@@ -138,7 +138,7 @@ CLASS ltcl_test_total_match IMPLEMENTATION.
 
     APPEND 'this' TO lst2.
 
-    result = z_humaneval_074=>total_match( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_074=>total_match( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 
@@ -150,7 +150,7 @@ CLASS ltcl_test_total_match IMPLEMENTATION.
 
     APPEND 'this' TO lst1.
 
-    result = z_humaneval_074=>total_match( lst1 = lst1 lst2 = lst2 ).
+    result = z_humaneval_074=>total_match( lst1 = CONV #( lst1 ) lst2 = CONV #( lst2 ) ).
     cl_abap_unit_assert=>assert_equals( act = result exp = expected ).
   ENDMETHOD.
 ENDCLASS.

@@ -23,7 +23,7 @@ CLASS zcl_test_humaneval_149 IMPLEMENTATION.
 
     input = VALUE #( ( `aa` ) ( `a` ) ( `aaa` ) ).
     expected = VALUE #( ( `aa` ) ).
-    actual = z_humaneval_149=>sorted_list_sum( input ).
+    actual = z_humaneval_149=>sorted_list_sum( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -38,7 +38,7 @@ CLASS zcl_test_humaneval_149 IMPLEMENTATION.
 
     input = VALUE #( ( `school` ) ( `AI` ) ( `asdf` ) ( `b` ) ).
     expected = VALUE #( ( `AI` ) ( `asdf` ) ( `school` ) ).
-    actual = z_humaneval_149=>sorted_list_sum( input ).
+    actual = z_humaneval_149=>sorted_list_sum( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -53,7 +53,7 @@ CLASS zcl_test_humaneval_149 IMPLEMENTATION.
 
     input = VALUE #( ( `d` ) ( `b` ) ( `c` ) ( `a` ) ).
     expected = VALUE #( ).
-    actual = z_humaneval_149=>sorted_list_sum( input ).
+    actual = z_humaneval_149=>sorted_list_sum( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -68,7 +68,7 @@ CLASS zcl_test_humaneval_149 IMPLEMENTATION.
 
     input = VALUE #( ( `d` ) ( `dcba` ) ( `abcd` ) ( `a` ) ).
     expected = VALUE #( ( `abcd` ) ( `dcba` ) ).
-    actual = z_humaneval_149=>sorted_list_sum( input ).
+    actual = z_humaneval_149=>sorted_list_sum( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -83,7 +83,7 @@ CLASS zcl_test_humaneval_149 IMPLEMENTATION.
 
     input = VALUE #( ( `AI` ) ( `ai` ) ( `au` ) ).
     expected = VALUE #( ( `AI` ) ( `ai` ) ( `au` ) ).
-    actual = z_humaneval_149=>sorted_list_sum( input ).
+    actual = z_humaneval_149=>sorted_list_sum( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -98,7 +98,7 @@ CLASS zcl_test_humaneval_149 IMPLEMENTATION.
 
     input = VALUE #( ( `a` ) ( `b` ) ( `b` ) ( `c` ) ( `c` ) ( `a` ) ).
     expected = VALUE #( ).
-    actual = z_humaneval_149=>sorted_list_sum( input ).
+    actual = z_humaneval_149=>sorted_list_sum( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual
@@ -113,7 +113,7 @@ CLASS zcl_test_humaneval_149 IMPLEMENTATION.
 
     input = VALUE #( ( `aaaa` ) ( `bbbb` ) ( `dd` ) ( `cc` ) ).
     expected = VALUE #( ( `cc` ) ( `dd` ) ( `aaaa` ) ( `bbbb` ) ).
-    actual = z_humaneval_149=>sorted_list_sum( input ).
+    actual = z_humaneval_149=>sorted_list_sum( CONV #( input ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = actual

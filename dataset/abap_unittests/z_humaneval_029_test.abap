@@ -13,10 +13,10 @@ ENDCLASS.
 CLASS z_humaneval_029_test IMPLEMENTATION.
 
   METHOD test_filter_empty.
-    DATA(result) = z_humaneval_029=>filter_by_prefix(
-      strings = VALUE string_table( )
+    DATA(result) = CONV string_table( z_humaneval_029=>filter_by_prefix(
+      strings = CONV #( VALUE string_table( ) )
       prefix = 'john'
-    ).
+    ) ).
     cl_aunit_assert=>assert_equals(
       act = result
       exp = VALUE string_table( )
@@ -32,10 +32,10 @@ CLASS z_humaneval_029_test IMPLEMENTATION.
     APPEND 'xxxAAA' TO test_strings.
     APPEND 'xxx' TO test_strings.
 
-    DATA(result) = z_humaneval_029=>filter_by_prefix(
-      strings = test_strings
+    DATA(result) = CONV string_table( z_humaneval_029=>filter_by_prefix(
+      strings = CONV #( test_strings )
       prefix = 'xxx'
-    ).
+    ) ).
 
     DATA(expected_result) = VALUE string_table( ).
     APPEND 'xxx' TO expected_result.

@@ -18,7 +18,7 @@ CLASS z_humaneval_088_ut IMPLEMENTATION.
   METHOD test_empty_array.
     DATA result TYPE int4_table.
 
-    result = z_humaneval_088=>sort_array( VALUE #( ) ).
+    result = z_humaneval_088=>sort_array( CONV #( VALUE int4_table( ) ) ).
     cl_abap_unit_assert=>assert_equals(
       act = result
       exp = VALUE int4_table( )
@@ -28,7 +28,7 @@ CLASS z_humaneval_088_ut IMPLEMENTATION.
   METHOD test_single_element.
     DATA result TYPE int4_table.
 
-    result = z_humaneval_088=>sort_array( VALUE #( ( 5 ) ) ).
+    result = z_humaneval_088=>sort_array( CONV #( VALUE int4_table( ( 5 ) ) ) ).
     cl_abap_unit_assert=>assert_equals(
       act = result
       exp = VALUE int4_table( ( 5 ) )
@@ -38,7 +38,7 @@ CLASS z_humaneval_088_ut IMPLEMENTATION.
   METHOD test_example_1.
     DATA result TYPE int4_table.
 
-    result = z_humaneval_088=>sort_array( VALUE #( ( 2 ) ( 4 ) ( 3 ) ( 0 ) ( 1 ) ( 5 ) ) ).
+    result = z_humaneval_088=>sort_array( CONV #( VALUE int4_table( ( 2 ) ( 4 ) ( 3 ) ( 0 ) ( 1 ) ( 5 ) ) ) ).
     cl_abap_unit_assert=>assert_equals(
       act = result
       exp = VALUE int4_table( ( 0 ) ( 1 ) ( 2 ) ( 3 ) ( 4 ) ( 5 ) )
@@ -48,7 +48,7 @@ CLASS z_humaneval_088_ut IMPLEMENTATION.
   METHOD test_example_2.
     DATA result TYPE int4_table.
 
-    result = z_humaneval_088=>sort_array( VALUE #( ( 2 ) ( 4 ) ( 3 ) ( 0 ) ( 1 ) ( 5 ) ( 6 ) ) ).
+    result = z_humaneval_088=>sort_array( CONV #( VALUE int4_table( ( 2 ) ( 4 ) ( 3 ) ( 0 ) ( 1 ) ( 5 ) ( 6 ) ) ) ).
     cl_abap_unit_assert=>assert_equals(
       act = result
       exp = VALUE int4_table( ( 6 ) ( 5 ) ( 4 ) ( 3 ) ( 2 ) ( 1 ) ( 0 ) )
@@ -58,7 +58,7 @@ CLASS z_humaneval_088_ut IMPLEMENTATION.
   METHOD test_edge_case_1.
     DATA result TYPE int4_table.
 
-    result = z_humaneval_088=>sort_array( VALUE #( ( 2 ) ( 1 ) ) ).
+    result = z_humaneval_088=>sort_array( CONV #( VALUE int4_table( ( 2 ) ( 1 ) ) ) ).
     cl_abap_unit_assert=>assert_equals(
       act = result
       exp = VALUE int4_table( ( 1 ) ( 2 ) )
@@ -68,7 +68,7 @@ CLASS z_humaneval_088_ut IMPLEMENTATION.
   METHOD test_edge_case_2.
     DATA result TYPE int4_table.
 
-    result = z_humaneval_088=>sort_array( VALUE #( ( 15 ) ( 42 ) ( 87 ) ( 32 ) ( 11 ) ( 0 ) ) ).
+    result = z_humaneval_088=>sort_array( CONV #( VALUE int4_table( ( 15 ) ( 42 ) ( 87 ) ( 32 ) ( 11 ) ( 0 ) ) ) ).
     cl_abap_unit_assert=>assert_equals(
       act = result
       exp = VALUE int4_table( ( 0 ) ( 11 ) ( 15 ) ( 32 ) ( 42 ) ( 87 ) )
@@ -78,7 +78,7 @@ CLASS z_humaneval_088_ut IMPLEMENTATION.
   METHOD test_edge_case_3.
     DATA result TYPE int4_table.
 
-    result = z_humaneval_088=>sort_array( VALUE #( ( 21 ) ( 14 ) ( 23 ) ( 11 ) ) ).
+    result = z_humaneval_088=>sort_array( CONV #( VALUE int4_table( ( 21 ) ( 14 ) ( 23 ) ( 11 ) ) ) ).
     cl_abap_unit_assert=>assert_equals(
       act = result
       exp = VALUE int4_table( ( 23 ) ( 21 ) ( 14 ) ( 11 ) )

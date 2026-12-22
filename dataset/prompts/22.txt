@@ -3,6 +3,7 @@ from typing import List, Any
 
 def filter_integers(values: List[Any]) -> List[int]:
     """ Filter given list of any python values only for integers
+    The values are passed as a table of strings, e.g. '5' for 5, '3.14' for 3.14 and '{}' for {}
     >>> filter_integers(['a', 3.14, 5])
     [5]
     >>> filter_integers([1, 2, 3, 'abc', {}, []])

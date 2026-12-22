@@ -25,7 +25,7 @@ CLASS ltcl_test_find_max IMPLEMENTATION.
     APPEND 'of' TO words.
     APPEND 'string' TO words.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_158=>find_max( words )
+      act = z_humaneval_158=>find_max( CONV #( words ) )
       exp = 'string'
       msg = 'Test case 1 failed'
     ).
@@ -37,7 +37,7 @@ CLASS ltcl_test_find_max IMPLEMENTATION.
     APPEND 'enam' TO words.
     APPEND 'game' TO words.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_158=>find_max( words )
+      act = z_humaneval_158=>find_max( CONV #( words ) )
       exp = 'enam'
       msg = 'Test case 2 failed'
     ).
@@ -49,7 +49,7 @@ CLASS ltcl_test_find_max IMPLEMENTATION.
     APPEND 'bb' TO words.
     APPEND 'cc' TO words.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_158=>find_max( words )
+      act = z_humaneval_158=>find_max( CONV #( words ) )
       exp = 'aaaaaaa'
       msg = 'Test case 3 failed'
     ).
@@ -60,7 +60,7 @@ CLASS ltcl_test_find_max IMPLEMENTATION.
     APPEND 'abc' TO words.
     APPEND 'cba' TO words.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_158=>find_max( words )
+      act = z_humaneval_158=>find_max( CONV #( words ) )
       exp = 'abc'
       msg = 'Test case 4 failed'
     ).
@@ -74,7 +74,7 @@ CLASS ltcl_test_find_max IMPLEMENTATION.
     APPEND 'of' TO words.
     APPEND 'footbott' TO words.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_158=>find_max( words )
+      act = z_humaneval_158=>find_max( CONV #( words ) )
       exp = 'footbott'
       msg = 'Test case 5 failed'
     ).
@@ -87,7 +87,7 @@ CLASS ltcl_test_find_max IMPLEMENTATION.
     APPEND 'gonna' TO words.
     APPEND 'rock' TO words.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_158=>find_max( words )
+      act = z_humaneval_158=>find_max( CONV #( words ) )
       exp = 'gonna'
       msg = 'Test case 6 failed'
     ).
@@ -101,7 +101,7 @@ CLASS ltcl_test_find_max IMPLEMENTATION.
     APPEND 'mad' TO words.
     APPEND 'nation' TO words.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_158=>find_max( words )
+      act = z_humaneval_158=>find_max( CONV #( words ) )
       exp = 'nation'
       msg = 'Test case 7 failed'
     ).
@@ -114,7 +114,7 @@ CLASS ltcl_test_find_max IMPLEMENTATION.
     APPEND 'a' TO words.
     APPEND 'prrk' TO words.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_158=>find_max( words )
+      act = z_humaneval_158=>find_max( CONV #( words ) )
       exp = 'this'
       msg = 'Test case 8 failed'
     ).
@@ -124,7 +124,7 @@ CLASS ltcl_test_find_max IMPLEMENTATION.
     DATA: words TYPE string_table.
     APPEND 'b' TO words.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_158=>find_max( words )
+      act = z_humaneval_158=>find_max( CONV #( words ) )
       exp = 'b'
       msg = 'Test case 9 failed'
     ).
@@ -136,7 +136,7 @@ CLASS ltcl_test_find_max IMPLEMENTATION.
     APPEND 'play' TO words.
     APPEND 'play' TO words.
     cl_abap_unit_assert=>assert_equals(
-      act = z_humaneval_158=>find_max( words )
+      act = z_humaneval_158=>find_max( CONV #( words ) )
       exp = 'play'
       msg = 'Test case 10 failed'
     ).
