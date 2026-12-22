@@ -13,7 +13,7 @@ sent back to the model, which gets up to five attempts to fix it.
 > did not check the result properly (`34`, `35`). Ten unit tests passed a table
 > of one-field structures where the prompt describes a plain list (`0`, `4`,
 > `20`, `21`, `22`, `32`, `81`, `104`, `108`, `133`); they now pass
-> plain lists. All 70 tests that pass a table convert it with `CONV #( )`, so
+> plain lists, and the grids in `115` and `129` are plain lists of lists. All 70 tests that pass a table convert it with `CONV #( )`, so
 > any table type for a plain list works (before, e.g. `WITH EMPTY KEY` was
 > rejected), and results compared directly are converted to a fixed type. Test
 > `20` allows two equal numbers, test `21` checks the number of rows, and

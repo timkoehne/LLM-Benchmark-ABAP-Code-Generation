@@ -4,10 +4,7 @@ CLASS z_humaneval_129 DEFINITION
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF ty_grid_row,
-             values TYPE int4_table,
-           END OF ty_grid_row,
-           ty_grid TYPE TABLE OF ty_grid_row.
+    TYPES ty_grid TYPE STANDARD TABLE OF int4_table WITH EMPTY KEY.
 
     CLASS-METHODS: minpath
       IMPORTING
@@ -37,25 +34,25 @@ CLASS z_humaneval_129 IMPLEMENTATION.
       READ TABLE grid INDEX ( i + 1 ) INTO DATA(row).
       DO n TIMES.
         j = sy-index - 1.
-        READ TABLE row-values INDEX ( j + 1 ) INTO current_val.
+        READ TABLE row INDEX ( j + 1 ) INTO current_val.
         IF current_val = 1.
           CLEAR temp.
           IF i <> 0.
             READ TABLE grid INDEX i INTO DATA(prev_row).
-            READ TABLE prev_row-values INDEX ( j + 1 ) INTO DATA(neighbor_val).
+            READ TABLE prev_row INDEX ( j + 1 ) INTO DATA(neighbor_val).
             temp = VALUE #( BASE temp ( neighbor_val ) ).
           ENDIF.
           IF j <> 0.
-            READ TABLE row-values INDEX j INTO neighbor_val.
+            READ TABLE row INDEX j INTO neighbor_val.
             temp = VALUE #( BASE temp ( neighbor_val ) ).
           ENDIF.
           IF i <> n - 1.
             READ TABLE grid INDEX ( i + 2 ) INTO DATA(next_row).
-            READ TABLE next_row-values INDEX ( j + 1 ) INTO neighbor_val.
+            READ TABLE next_row INDEX ( j + 1 ) INTO neighbor_val.
             temp = VALUE #( BASE temp ( neighbor_val ) ).
           ENDIF.
           IF j <> n - 1.
-            READ TABLE row-values INDEX ( j + 2 ) INTO neighbor_val.
+            READ TABLE row INDEX ( j + 2 ) INTO neighbor_val.
             temp = VALUE #( BASE temp ( neighbor_val ) ).
           ENDIF.
           LOOP AT temp INTO DATA(temp_val).

@@ -4,10 +4,7 @@ CLASS z_humaneval_115 DEFINITION
   CREATE PUBLIC .
 
   PUBLIC SECTION.
-    TYPES: BEGIN OF t_grid_row,
-             row TYPE int4_table,
-           END OF t_grid_row,
-           t_grid TYPE TABLE OF t_grid_row.
+    TYPES t_grid TYPE STANDARD TABLE OF int4_table WITH EMPTY KEY.
 
     CLASS-METHODS: max_fill
       IMPORTING
@@ -21,14 +18,14 @@ CLASS z_humaneval_115 IMPLEMENTATION.
   METHOD max_fill.
     DATA: row_sum    TYPE i,
           buckets    TYPE i,
-          grid_row   TYPE t_grid_row,
+          grid_row   TYPE int4_table,
           cell_value TYPE i.
 
     result = 0.
 
     LOOP AT grid INTO grid_row.
       CLEAR row_sum.
-      LOOP AT grid_row-row INTO cell_value.
+      LOOP AT grid_row INTO cell_value.
         row_sum = row_sum + cell_value.
       ENDLOOP.
 

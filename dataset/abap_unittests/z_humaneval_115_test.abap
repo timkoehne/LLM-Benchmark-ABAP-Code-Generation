@@ -4,10 +4,7 @@ CLASS ltcl_test_max_fill DEFINITION
   RISK LEVEL HARMLESS.
 
   PRIVATE SECTION.
-    TYPES: BEGIN OF t_grid_row,
-             row TYPE int4_table,
-           END OF t_grid_row,
-           t_grid TYPE TABLE OF t_grid_row.
+    TYPES t_grid TYPE STANDARD TABLE OF int4_table WITH EMPTY KEY.
 
     METHODS: test_case_1 FOR TESTING,
       test_case_2 FOR TESTING,
@@ -20,9 +17,9 @@ CLASS ltcl_test_max_fill IMPLEMENTATION.
   METHOD test_case_1.
     DATA: grid TYPE t_grid.
 
-    APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 0 ) ( 1 ) ( 0 ) ) ) TO grid.
-    APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 1 ) ( 0 ) ( 0 ) ) ) TO grid.
-    APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
+    APPEND VALUE int4_table( ( 0 ) ( 0 ) ( 1 ) ( 0 ) ) TO grid.
+    APPEND VALUE int4_table( ( 0 ) ( 1 ) ( 0 ) ( 0 ) ) TO grid.
+    APPEND VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) TO grid.
 
     DATA(result) = z_humaneval_115=>max_fill( grid = CONV #( grid ) capacity = 1 ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 6 ).
@@ -31,10 +28,10 @@ CLASS ltcl_test_max_fill IMPLEMENTATION.
   METHOD test_case_2.
     DATA: grid TYPE t_grid.
 
-    APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 0 ) ( 1 ) ( 1 ) ) ) TO grid.
-    APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 0 ) ( 0 ) ( 0 ) ) ) TO grid.
-    APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
-    APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
+    APPEND VALUE int4_table( ( 0 ) ( 0 ) ( 1 ) ( 1 ) ) TO grid.
+    APPEND VALUE int4_table( ( 0 ) ( 0 ) ( 0 ) ( 0 ) ) TO grid.
+    APPEND VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) TO grid.
+    APPEND VALUE int4_table( ( 0 ) ( 1 ) ( 1 ) ( 1 ) ) TO grid.
 
     DATA(result) = z_humaneval_115=>max_fill( grid = CONV #( grid ) capacity = 2 ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 5 ).
@@ -43,8 +40,8 @@ CLASS ltcl_test_max_fill IMPLEMENTATION.
   METHOD test_case_3.
     DATA: grid TYPE t_grid.
 
-    APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 0 ) ( 0 ) ) ) TO grid.
-    APPEND VALUE #( row = VALUE int4_table( ( 0 ) ( 0 ) ( 0 ) ) ) TO grid.
+    APPEND VALUE int4_table( ( 0 ) ( 0 ) ( 0 ) ) TO grid.
+    APPEND VALUE int4_table( ( 0 ) ( 0 ) ( 0 ) ) TO grid.
 
     DATA(result) = z_humaneval_115=>max_fill( grid = CONV #( grid ) capacity = 5 ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 0 ).
@@ -53,8 +50,8 @@ CLASS ltcl_test_max_fill IMPLEMENTATION.
   METHOD test_case_4.
     DATA: grid TYPE t_grid.
 
-    APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
-    APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
+    APPEND VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) TO grid.
+    APPEND VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) TO grid.
 
     DATA(result) = z_humaneval_115=>max_fill( grid = CONV #( grid ) capacity = 2 ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 4 ).
@@ -63,8 +60,8 @@ CLASS ltcl_test_max_fill IMPLEMENTATION.
   METHOD test_case_5.
     DATA: grid TYPE t_grid.
 
-    APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
-    APPEND VALUE #( row = VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) ) TO grid.
+    APPEND VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) TO grid.
+    APPEND VALUE int4_table( ( 1 ) ( 1 ) ( 1 ) ( 1 ) ) TO grid.
 
     DATA(result) = z_humaneval_115=>max_fill( grid = CONV #( grid ) capacity = 9 ).
     cl_abap_unit_assert=>assert_equals( act = result exp = 2 ).
